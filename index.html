@@ -1446,8 +1446,9 @@ img.zoomable{cursor:zoom-in}
         <li><b>클럽 라운지</b>(4층 스트레이츠 클럽)를 쓸 수 있어요. 모두 무료예요.
           <ul class="hsub"><li>아침 · 뷔페와 즉석 계란 요리, 샴페인</li><li>오후 · 3단 접시 애프터눈티 (샌드위치, 스콘, 케이크, 차)</li><li>저녁 · 칵테일, 와인, 샴페인을 마음껏 마실 수 있고, 꼬치구이 같은 가벼운 음식도 나와요</li></ul></li>
         <li><b>클럽 혜택</b> · 방에서 체크인할 수 있고, 옷 2벌은 무료로 다려 줘요. 방이 남으면 늦게 체크아웃할 수도 있어요.</li>
-        <li><b>길 건너 풀러턴 베이 호텔</b> · 같은 회사의 자매 호텔이에요. 지하 통로나 길을 건너 걸어서 2~3분이에요.
-          <ul class="hsub"><li>랜턴 바 · 6층 옥상 바예요. 마리나베이 샌즈가 정면으로 보이고, 손님이 아니어도 들어갈 수 있어요. 음료는 따로 돈을 내요.</li><li>옥상 수영장 · 같은 풀러턴 계열이라 우리도 무료로 쓸 수 있대요. 통로로 이어져 걸어서 3분이에요. 랜턴 바가 바로 이 수영장 옆이라 같이 들르기 좋아요. (체크인할 때 한 번 더 확인할게요)</li></ul></li>
+        <li><b>바로 옆 풀러턴 베이 호텔</b> · 같은 회사의 자매 호텔이에요. 두 호텔은 <b>지하 통로(언더패스)</b>로 이어져 있어서 비가 와도 걸어서 편하게 오갈 수 있어요. 둘 다 싱가포르 중심업무지구(CBD)와 마리나베이 바로 옆에 있어요.
+          <figure class="hmapfig"><img class="zoomable" src="img/fullerton-map.jpg" alt="더 풀러턴 호텔과 풀러턴 베이 호텔, 마리나 베이 샌즈 위치 지도" loading="lazy"><figcaption>보라색 점선이 두 호텔을 잇는 지하 통로예요. 오른쪽이 마리나 베이 샌즈(MBS)예요. 누르면 크게 보여요.</figcaption></figure>
+          <ul class="hsub"><li><b>수영장 두 곳</b> · 풀러턴 2층 인피니티 풀(강과 빌딩 숲 전망)과 풀러턴 베이 옥상 수영장(마리나베이 샌즈 정면)이 있어요. 둘 다 아침 7시~밤 10시예요. <b>하루는 이쪽, 하루는 저쪽</b>에서 수영해 봐요. 예를 들면 12/4 오후 5시에 센토사에서 돌아와 풀러턴 2층 풀, 12/5 아침 먹고 체크아웃 전에 풀러턴 베이 옥상 풀이에요. 풀러턴 베이 수영장은 그 호텔 손님 전용일 수 있어서, 체크인할 때 우리도 쓸 수 있는지 꼭 물어봐요.</li><li>랜턴 바 · 풀러턴 베이 옥상 바예요. 마리나베이 샌즈가 정면으로 보이고, 손님이 아니어도 들어갈 수 있어요. 음료는 따로 돈을 내요.</li></ul></li>
         <li><b>호텔 안 구경</b> · 1층 가운데 넓은 홀(<b>더 코트야드</b>)이 예뻐요. 오후엔 햇살 드는 이곳에서 3단 접시 영국식 애프터눈티도 해요.</li>
         <li><b>제이드</b> · 호텔 안 광동 요리 식당이에요. <b>주말엔 얌차(딤섬)</b>를 해서, 토요일(12/5) 점심에 딤섬이 당기면 들러 볼 만해요.</li>
         <li>체크인 오후 3시, 체크아웃 낮 12시. 짐은 언제든 맡길 수 있어요.</li>
@@ -2368,7 +2369,7 @@ d.querySelector(".popclose").addEventListener("click",function(){d.close();});d.
 <style>#updBar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:12px;background:#1e2340;color:#fff;border-radius:999px;padding:10px 12px 10px 20px;font-weight:700;font-size:16px;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:calc(100vw - 32px)}#updBar[hidden]{display:none}#updBar button{font:inherit;border:0;border-radius:999px;padding:8px 16px;background:#f0c64a;color:#2a2200;cursor:pointer}</style>
 <script>
 (function(){
-  var V="21116d016f"; if(V.indexOf("BUILD")>=0||location.protocol==="file:") return;
+  var V="c3f79f1fbd"; if(V.indexOf("BUILD")>=0||location.protocol==="file:") return;
   var bar=document.getElementById("updBar"), K="sgUpdScroll";
   try{var sv=JSON.parse(sessionStorage.getItem(K)||"null");if(sv&&sv.h===location.hash){sessionStorage.removeItem(K);addEventListener("load",function(){setTimeout(function(){scrollTo(0,sv.y);},150);});}}catch(e){}
   function busy(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return true;if(document.querySelector("dialog[open]"))return true;var f=document.getElementById("lgForm");if(f&&(f.amt.value||f.place.value||f.item.value))return true;return false;}
@@ -2405,6 +2406,7 @@ body.tabs-on[data-g="plan"]:not(.at-home) #gday:not(:empty){background:transpare
 #gday .gdc.gd1.on{background:var(--d1-ac)}#gday .gdc.gd2.on{background:var(--d2-ac)}#gday .gdc.gd3.on{background:var(--d3-ac)}#gday .gdc.gd4.on{background:var(--d4-ac)}#gday .gdc.gd5.on{background:var(--d5-ac)}
 @media (max-width:1079px){body.tabs-on[data-g="plan"]:not(.at-home) #gtitle{display:none}#gday .gdc{font-size:13px;padding:4px 7px}}
 </style>
+<style>.hmapfig{margin:10px 0 8px;display:grid;gap:6px}.hmapfig img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}.hmapfig figcaption{font-size:14px;color:var(--muted)}</style>
 
 </body>
 </html>
