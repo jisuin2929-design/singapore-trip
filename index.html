@@ -1717,8 +1717,8 @@ img.zoomable{cursor:zoom-in}
       <div class="lgcols">
         <div class="lgcol lgcolA">
           <div class="card lgcard" id="lgPlanCard">
-            <h3>📋 일정에 있는 것 (미리 적어 뒀어요)</h3>
-            <p class="lgpnote">금액은 예상이에요. 실제 낸 금액으로 고치고 <b>저장</b>만 누르세요.</p>
+            <h3>📋 일정에 있는 것</h3>
+            <p class="lgpnote">금액은 예상이에요. 실제 낸 금액으로 고치고, <b>누가</b> 냈는지 고른 뒤 <b>저장</b>을 누르세요.</p>
             <div class="lgpdays" id="lgPDays"></div>
             <div id="lgPlan"></div>
           </div>
@@ -1730,7 +1730,7 @@ img.zoomable{cursor:zoom-in}
               <label class="wide">어디서<input name="place" list="lgPlaces" placeholder="예: 팜비치 시푸드, Grab" maxlength="40" required></label>
               <label>항목<select name="cat"><option>식비</option><option>교통비</option><option>관광·입장료</option><option>기념품비</option><option>쇼핑</option><option>숙소</option><option>항공</option><option>기타</option><option value="__new">+ 새 항목 직접 쓰기</option></select></label>
               <label class="lgnewcat" hidden>새 항목 이름<input name="newcat" placeholder="예: 약값, 병원비" maxlength="20"></label>
-              <label>누가 냈나요<select name="who"><option>현호</option><option>경희</option><option selected>수인</option><option>혜인</option></select></label>
+              <label>누가 냈나요<select name="who" required><option value="" selected disabled>고르세요</option><option>현호</option><option>경희</option><option>수인</option><option>혜인</option></select></label>
               <label>금액<input name="amt" required inputmode="decimal" placeholder="숫자만" maxlength="12"></label>
               <label>돈 단위<select name="cur"><option value="SGD">싱가포르 달러 (S$)</option><option value="KRW">원 (₩)</option></select></label>
               <label class="wide">메모 (선택)<input name="item" placeholder="예: 칠리크랩 1마리, 볶음밥" maxlength="60"></label>
@@ -2227,10 +2227,10 @@ var t=0;(function w(){if(window.L&&L.map)return draw();if(++t===20&&!document.qu
   F.cat.addEventListener("change",function(){var on=F.cat.value==="__new";document.querySelector(".lgnewcat").hidden=!on;F.newcat.required=on;if(on)F.newcat.focus();});
   F.addEventListener("submit",function(e){e.preventDefault();
     var amt=String(F.amt.value).replace(/[^0-9.]/g,"");if(!amt){F.amt.focus();return;}
-    var c=F.cat.value==="__new"?F.newcat.value.trim():F.cat.value;if(!c){F.newcat.focus();return;}
+    var c=F.cat.value==="__new"?F.newcat.value.trim():F.cat.value;if(!c){F.newcat.focus();return;}if(!F.who.value){F.who.focus();return;}
     var r={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),day:F.day.value,time:F.time.value,place:F.place.value.trim(),cat:c,item:F.item.value.trim(),amt:amt,cur:F.cur.value,who:F.who.value,ts:new Date().toISOString()};
     rows.push(r);saveLocal();render();
-    F.item.value="";F.amt.value="";F.place.value="";F.newcat.value="";F.time.value=DAYS.indexOf(sgNow().day)>0?sgNow().time:"";if(F.cat.value==="__new"){F.cat.value=c;document.querySelector(".lgnewcat").hidden=true;F.newcat.required=false;}conv();
+    F.item.value="";F.amt.value="";F.who.value="";F.place.value="";F.newcat.value="";F.time.value=DAYS.indexOf(sgNow().day)>0?sgNow().time:"";if(F.cat.value==="__new"){F.cat.value=c;document.querySelector(".lgnewcat").hidden=true;F.newcat.required=false;}conv();
     if(SYNC_URL) api({action:"add",row:r}).then(pull).catch(function(){$("lgSync").textContent="⚠ 서버에 저장이 안 됐어요. 인터넷 연결 후 다시 적어 주세요.";});
   });
   $("lgList").addEventListener("click",function(e){var b=e.target.closest(".lgdel");if(!b)return;
@@ -2245,13 +2245,13 @@ var t=0;(function w(){if(window.L&&L.map)return draw();if(++t===20&&!document.qu
     $("lgPDays").innerHTML=ds.map(function(d){var all=PLAN.filter(function(p){return p.day===d;}),dn=all.filter(done).length;if(!all.length)return "";return '<button type="button" data-d="'+d+'" class="'+(d===pday?"on":"")+'">'+d+' <small>'+dn+'/'+all.length+'</small></button>';}).join("");
     $("lgPlan").innerHTML=PLAN.filter(function(p){return p.day===pday;}).map(function(p){var d=done(p);
       return '<div class="lgprow'+(d?" done":"")+'" data-k="'+p.k+'"><span class="tm">'+esc(p.time)+'</span><div><div class="t">'+esc(p.place)+'</div><div class="m">'+esc(p.cat)+' · '+esc(p.item)+(p.doc?' · <a class="lnk" href="#" data-doc="'+p.doc+'">🧾 영수증</a>':'')+'</div></div>'
-       +(d?'<div class="ctl"><span class="ok">✓ 적었어요</span></div>':'<div class="ctl"><input inputmode="decimal" value="'+(p.amt||"")+'" placeholder="금액"><span class="cu">'+(p.cur==="SGD"?"S$":"원")+'</span><button type="button">저장</button></div>')+'</div>';}).join("");
+       +(d?'<div class="ctl"><span class="ok">✓ 적었어요</span></div>':'<div class="ctl"><input inputmode="decimal" value="'+(p.amt||"")+'" placeholder="금액"><span class="cu">'+(p.cur==="SGD"?"S$":"원")+'</span><select class="pwho" aria-label="누가 냈나요"><option value="">누가?</option><option>현호</option><option>경희</option><option>수인</option><option>혜인</option></select><button type="button">저장</button></div>')+'</div>';}).join("");
   }
   function done(p){return rows.some(function(r){return String(r.id).indexOf("plan_"+p.k+"_")===0;});}
   $("lgPDays").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;pday=b.dataset.d;renderPlan();});
   $("lgPlan").addEventListener("click",function(e){var b=e.target.closest(".ctl button");if(!b)return;var row=b.closest(".lgprow"),p=PLAN.filter(function(x){return x.k===row.dataset.k;})[0];
-    var amt=String(row.querySelector("input").value).replace(/[^0-9.]/g,"");if(!amt){row.querySelector("input").focus();return;}
-    var r={id:"plan_"+p.k+"_"+Date.now().toString(36),day:p.day,time:p.time,place:p.place,cat:p.cat,item:p.item,amt:amt,cur:p.cur,who:$("lgForm").who.value,ts:new Date().toISOString()};
+    var amt=String(row.querySelector("input").value).replace(/[^0-9.]/g,"");if(!amt){row.querySelector("input").focus();return;}var pw2=row.querySelector(".pwho");if(!pw2.value){pw2.classList.add("need");pw2.focus();return;}
+    var r={id:"plan_"+p.k+"_"+Date.now().toString(36),day:p.day,time:p.time,place:p.place,cat:p.cat,item:p.item,amt:amt,cur:p.cur,who:pw2.value,ts:new Date().toISOString()};
     rows.push(r);saveLocal();render();
     if(SYNC_URL) api({action:"add",row:r}).then(pull).catch(function(){$("lgSync").textContent="⚠ 서버에 저장이 안 됐어요. 인터넷 연결 후 다시 적어 주세요.";});
   });
@@ -2356,7 +2356,7 @@ d.querySelector(".popclose").addEventListener("click",function(){d.close();});d.
 <style>#updBar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:12px;background:#1e2340;color:#fff;border-radius:999px;padding:10px 12px 10px 20px;font-weight:700;font-size:16px;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:calc(100vw - 32px)}#updBar[hidden]{display:none}#updBar button{font:inherit;border:0;border-radius:999px;padding:8px 16px;background:#f0c64a;color:#2a2200;cursor:pointer}</style>
 <script>
 (function(){
-  var V="6d47b1cbff"; if(V.indexOf("BUILD")>=0||location.protocol==="file:") return;
+  var V="3e8bb99774"; if(V.indexOf("BUILD")>=0||location.protocol==="file:") return;
   var bar=document.getElementById("updBar"), K="sgUpdScroll";
   try{var sv=JSON.parse(sessionStorage.getItem(K)||"null");if(sv&&sv.h===location.hash){sessionStorage.removeItem(K);addEventListener("load",function(){setTimeout(function(){scrollTo(0,sv.y);},150);});}}catch(e){}
   function busy(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return true;if(document.querySelector("dialog[open]"))return true;var f=document.getElementById("lgForm");if(f&&(f.amt.value||f.place.value||f.item.value))return true;return false;}
@@ -2368,6 +2368,7 @@ d.querySelector(".popclose").addEventListener("click",function(){d.close();});d.
   setInterval(function(){if(document.visibilityState==="visible")check(false);},3*60*1000);
 })();
 </script>
+<style>#ledger .lgprow .ctl{flex-wrap:wrap}#ledger .lgprow .ctl select.pwho{width:auto;flex:0 0 auto;padding:6px 8px;font-size:16px}#ledger .lgprow .ctl select.pwho.need{border-color:#c0392b;box-shadow:0 0 0 2px rgba(192,57,43,.25)}</style>
 
 </body>
 </html>
