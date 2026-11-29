@@ -1458,6 +1458,13 @@ img.zoomable{cursor:zoom-in}
     </div>
   </section>
 
+  <section id="plannav"><div class="pnav" role="navigation" aria-label="날짜로 바로 가기">
+    <a href="#d1202" data-day="d1202" class="d1"><b>12/2</b><small>수 · 출발</small></a>
+    <a href="#d1203" data-day="d1203" class="d2"><b>12/3</b><small>목 · 마리나베이</small></a>
+    <a href="#d1204" data-day="d1204" class="d3"><b>12/4</b><small>금 · 센토사</small></a>
+    <a href="#d1205" data-day="d1205" class="d4"><b>12/5</b><small>토 · 시내·귀국</small></a>
+    <a href="#d1206" data-day="d1206" class="d5"><b>12/6</b><small>일 · 도착</small></a>
+  </div></section>
   <section id="d1202" class="day d1">
     <div class="dayhead"><span class="dnum">1일차</span><span class="date">12월 2일 수요일</span><span class="theme">출발하는 날</span></div>
     <div class="glance"><h3>오늘 한눈에</h3><ul><li><span class="gk">오후</span><span class="gi" aria-hidden="true">🛫</span><span class="gt">인천공항 도착 (2~3시) → 라운지에서 식사</span></li><li><span class="gk">저녁</span><span class="gi" aria-hidden="true">✈️</span><span class="gt">18:35 비행기 출발, 기내식 먹고 쉬기</span></li><li><span class="gk">밤</span><span class="gi" aria-hidden="true">🌙</span><span class="gt">00:15 싱가포르 도착 → 공항 옆 호텔에서 자기</span></li></ul><p class="gsleep">🛏️ 잠자는 곳 <a class="hinfo" href="#hotel" data-hotel="dusit"><b>두짓타니 라구나 (공항 옆)</b> ›</a></p></div>
@@ -1772,7 +1779,7 @@ m.querySelectorAll("button.st").forEach(function(b){b.addEventListener("click",f
 <script>try{var sg=new Date(Date.now()+8*3600e3);var t0=Date.UTC(sg.getUTCFullYear(),sg.getUTCMonth(),sg.getUTCDate());document.querySelectorAll("a[data-wx]").forEach(function(a){var p=a.dataset.wx.split("-");var n=Math.round((Date.UTC(+p[0],p[1]-1,+p[2])-t0)/864e5)+1;if(n>=1&&n<=45)a.href="https://www.accuweather.com/ko/sg/singapore/300597/daily-weather-forecast/300597?day="+n;});}catch(e){}</script>
 <script>
 (function(){
-  var G={"before":["출발 전에 확인할 것",["prep"]],"flight":["비행기",["flight"]],"flight2":["비행기",["flight2"]],"plan":["일정",["d1202", "d1203", "d1204", "d1205", "d1206"]],"hotel":["숙소",["hotel"]],"eat":["식사 메뉴",["meals", "food"]],"docs":["예약 확인서",["docs"]],"weather":["날씨",["weather"]],"prep":["준비물",["pack"]],"docsprep":["예약 확인서 · 준비물",["docs","pack"]],"money":["가계부",["ledger"]],"know":["알아둘 것",["info", "manners", "tips"]],"gift":["기념품",["souvenir"]],"intro":["싱가포르 소개",["intro"]]}, mq=matchMedia("all"), b=document.body;
+  var G={"before":["출발 전에 확인할 것",["prep"]],"flight":["비행기",["flight"]],"flight2":["비행기",["flight2"]],"plan":["일정",["plannav", "d1202", "d1203", "d1204", "d1205", "d1206"]],"hotel":["숙소",["hotel"]],"eat":["식사 메뉴",["meals", "food"]],"docs":["예약 확인서",["docs"]],"weather":["날씨",["weather"]],"prep":["준비물",["pack"]],"docsprep":["예약 확인서 · 준비물",["docs","pack"]],"money":["가계부",["ledger"]],"know":["알아둘 것",["info", "manners", "tips"]],"gift":["기념품",["souvenir"]],"intro":["싱가포르 소개",["intro"]]}, mq=matchMedia("all"), b=document.body;
   var F2=Date.now()<Date.parse("2026-12-02T14:00:00+09:00");
   function setF(){var h=location.hash;var two=h==="#g-flight2"||h==="#flight2"?true:(h==="#g-flight"||h==="#flight"?false:F2);b.classList.toggle("f2",two);
     document.querySelectorAll('a[href="#g-flight"],a[href="#g-flight2"],nav a[href="#flight"],nav a[href="#flight2"]').forEach(function(x){if(x.closest("#flight,#flight2"))return;var g=x.getAttribute("href").indexOf("#g-")===0;x.setAttribute("href",(g?"#g-":"#")+(F2?"flight2":"flight"));});}
@@ -2356,7 +2363,7 @@ d.querySelector(".popclose").addEventListener("click",function(){d.close();});d.
 <style>#updBar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:12px;background:#1e2340;color:#fff;border-radius:999px;padding:10px 12px 10px 20px;font-weight:700;font-size:16px;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:calc(100vw - 32px)}#updBar[hidden]{display:none}#updBar button{font:inherit;border:0;border-radius:999px;padding:8px 16px;background:#f0c64a;color:#2a2200;cursor:pointer}</style>
 <script>
 (function(){
-  var V="3e8bb99774"; if(V.indexOf("BUILD")>=0||location.protocol==="file:") return;
+  var V="afca5f16d3"; if(V.indexOf("BUILD")>=0||location.protocol==="file:") return;
   var bar=document.getElementById("updBar"), K="sgUpdScroll";
   try{var sv=JSON.parse(sessionStorage.getItem(K)||"null");if(sv&&sv.h===location.hash){sessionStorage.removeItem(K);addEventListener("load",function(){setTimeout(function(){scrollTo(0,sv.y);},150);});}}catch(e){}
   function busy(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return true;if(document.querySelector("dialog[open]"))return true;var f=document.getElementById("lgForm");if(f&&(f.amt.value||f.place.value||f.item.value))return true;return false;}
@@ -2369,6 +2376,23 @@ d.querySelector(".popclose").addEventListener("click",function(){d.close();});d.
 })();
 </script>
 <style>#ledger .lgprow .ctl{flex-wrap:wrap}#ledger .lgprow .ctl select.pwho{width:auto;flex:0 0 auto;padding:6px 8px;font-size:16px}#ledger .lgprow .ctl select.pwho.need{border-color:#c0392b;box-shadow:0 0 0 2px rgba(192,57,43,.25)}</style>
+<style>
+#plannav{margin:0 0 6px;padding:0}
+.pnav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.pnav a{display:grid;justify-items:center;gap:1px;text-decoration:none;background:var(--surface,#fff);border:1px solid var(--line);border-radius:14px;padding:9px 4px;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.pnav a b{font-size:18px;font-weight:800;color:var(--dac,var(--ink))}
+.pnav a small{font-size:12px;color:var(--muted);text-align:center;line-height:1.3}
+.pnav a:active{transform:scale(.97)}
+@media (min-width:1080px){.pnav{gap:12px}.pnav a{padding:12px 8px}.pnav a b{font-size:22px}.pnav a small{font-size:14px}}
+</style>
+<script>
+document.addEventListener("click",function(e){var a=e.target.closest(".pnav a");if(!a)return;e.preventDefault();var t=document.getElementById(a.dataset.day);if(!t)return;
+t.querySelectorAll('img[loading="lazy"]').forEach(function(i){i.loading="eager";});
+function go(sm){var bar=document.getElementById("gbar"),off=(bar?bar.getBoundingClientRect().bottom:0)+8;var y=t.getBoundingClientRect().top+scrollY-off;if(Math.abs(t.getBoundingClientRect().top-off)>3)window.scrollTo({top:y,behavior:sm?"smooth":"auto"});}
+var stop=false;function st(){stop=true;}["wheel","touchstart","keydown"].forEach(function(ev){addEventListener(ev,st,{once:true,passive:true});});
+go(true);[700,1200,1800,2600].forEach(function(ms){setTimeout(function(){if(!stop)go(false);},ms);});});
+</script>
+<style>.pnav a.d1{--dac:var(--d1-ac);background:var(--d1-bg)}.pnav a.d2{--dac:var(--d2-ac);background:var(--d2-bg)}.pnav a.d3{--dac:var(--d3-ac);background:var(--d3-bg)}.pnav a.d4{--dac:var(--d4-ac);background:var(--d4-bg)}.pnav a.d5{--dac:var(--d5-ac);background:var(--d5-bg)}</style>
 
 </body>
 </html>
