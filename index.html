@@ -1833,29 +1833,6 @@ m.querySelectorAll("button.st").forEach(function(b){b.addEventListener("click",f
   d.showModal(); try{d.querySelector(".popclose").focus({preventScroll:true});}catch(e){} d.scrollTop=0;
 }catch(e){}})();
 </script>
-<dialog id="mealPop" class="pop" aria-labelledby="mealT">
-  <h2 id="mealT">가는 비행기 기내식</h2>
-  <div class="popbody">
-    <p class="mpk">그냥 고르면 되는 메뉴</p>
-    <div class="mpg"><figure><img src="img/meal-645-1.jpg" alt="버섯덮밥"><figcaption>버섯덮밥<small>한식</small></figcaption></figure><figure><img src="img/meal-645-2.jpg" alt="안심 스테이크와 으깬 감자"><figcaption>안심 스테이크와 으깬 감자<small>양식</small></figcaption></figure><figure><img src="img/meal-645-3.jpg" alt="토마토소스 펜네 파스타와 관자"><figcaption>토마토소스 펜네 파스타와 관자<small>양식</small></figcaption></figure></div>
-    <p class="mpk pre">미리 주문해야 하는 메뉴</p>
-    <div class="mpg pre"><figure><img src="img/meal-645-pre1.jpg" alt="오리 콩피와 단호박 타르트"><figcaption>오리 콩피와 단호박 타르트<small>양식</small></figcaption></figure><figure><img src="img/meal-645-pre2.jpg" alt="두부떡갈비와 채개장"><figcaption>두부떡갈비와 채개장<small>채식 한식</small></figcaption></figure><figure><img src="img/meal-645-pre3.jpg" alt="토마토소스 옥수수 폴렌타"><figcaption>토마토소스 옥수수 폴렌타<small>채식</small></figcaption></figure></div>
-    <p class="mpnote">아래 3가지 중에 드시고 싶은 게 있으면 <b>수인이에게 말해 주세요.</b> 출발 전에 미리 주문해 둘게요.</p>
-  </div>
-  <div class="popbtns"><button type="button" class="popclose">확인했어요</button></div>
-</dialog>
-<script>
-(function(){var d=document.getElementById("mealPop");if(!d||!d.showModal)return;
-  d.querySelector(".popclose").onclick=function(){d.close();};
-  d.addEventListener("click",function(e){if(e.target===d)d.close();});
-  window.addEventListener("hashchange",function(){
-    if((location.hash!=="#g-flight"&&location.hash!=="#g-flight2")||!document.body.classList.contains("tabs-on"))return;
-    try{if(sessionStorage.getItem("sgMealPop"))return;sessionStorage.setItem("sgMealPop","1");}catch(e){}
-    var o=document.getElementById("prepPop");if(o&&o.open)return;
-    d.showModal();try{d.querySelector(".popclose").focus({preventScroll:true});}catch(e){}d.querySelector(".popbody").scrollTop=0;
-  });
-})();
-</script>
 <style>body:not(.tabs-on):not(.f2) #flight2,body.f2:not(.tabs-on) #flight{display:none}</style>
 <script>document.querySelectorAll(".mslide").forEach(function(m){if(m.children.length<2)return;var w=document.createElement("div");w.className="mswrap";m.parentNode.insertBefore(w,m);w.appendChild(m);
 ["l","r"].forEach(function(d){var bt=document.createElement("button");bt.type="button";bt.className="msarr "+d;bt.setAttribute("aria-label",d=="l"?"이전 사진":"다음 사진");bt.textContent=d=="l"?"‹":"›";bt.onclick=function(){var f=m.querySelector("figure");m.scrollBy({left:(d=="l"?-1:1)*(f?f.offsetWidth+10:m.clientWidth),behavior:"smooth"});};w.appendChild(bt);});
@@ -2372,7 +2349,7 @@ d.querySelector(".popclose").addEventListener("click",function(){d.close();});d.
 <style>#updBar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:12px;background:#1e2340;color:#fff;border-radius:999px;padding:10px 12px 10px 20px;font-weight:700;font-size:16px;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:calc(100vw - 32px)}#updBar[hidden]{display:none}#updBar button{font:inherit;border:0;border-radius:999px;padding:8px 16px;background:#f0c64a;color:#2a2200;cursor:pointer}</style>
 <script>
 (function(){
-  var V="e84d615b70"; if(V.indexOf("BUILD")>=0||location.protocol==="file:") return;
+  var V="305ed20942"; if(V.indexOf("BUILD")>=0||location.protocol==="file:") return;
   var bar=document.getElementById("updBar"), K="sgUpdScroll";
   try{var sv=JSON.parse(sessionStorage.getItem(K)||"null");if(sv&&sv.h===location.hash){sessionStorage.removeItem(K);addEventListener("load",function(){setTimeout(function(){scrollTo(0,sv.y);},150);});}}catch(e){}
   function busy(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return true;if(document.querySelector("dialog[open]"))return true;var f=document.getElementById("lgForm");if(f&&(f.amt.value||f.place.value||f.item.value))return true;return false;}
