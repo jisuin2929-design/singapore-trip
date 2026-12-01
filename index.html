@@ -675,7 +675,9 @@ body.tabs-on:not(.at-home) main>.wrap{padding-top:0!important}body.tabs-on:not(.
 body.tabs-on #gbar{position:sticky;flex-wrap:nowrap}body.tabs-on #gbar b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}@media (max-width:600px){body.tabs-on #gbar b{font-size:17px}body.tabs-on #gbar{gap:10px}body.tabs-on #gbar a{padding:7px 11px;font-size:15px}}
 body.tabs-on #gbar .xlights{position:absolute;left:0;right:0;bottom:-7px;pointer-events:none}
 body.tabs-on #gbar b::after{content:" 🎄";font-size:.9em}
-.hero .dday::before{content:"🎄 "}
+.hero .dday::before{content:"✈️";display:inline-block;margin-right:6px;animation:ddfly 2.4s ease-in-out infinite}
+@keyframes ddfly{0%,100%{transform:translate(0,0) rotate(-8deg)}50%{transform:translate(4px,-5px) rotate(4deg)}}
+@media (prefers-reduced-motion:reduce){.hero .dday::before{animation:none}}
 .hbtn{position:relative;overflow:hidden}
 .hbtn::after{content:"";position:absolute;right:-18px;top:-18px;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle,rgba(224,176,74,.22),transparent 70%);pointer-events:none}
 /* ---- Sky changes with each page: dawn -> noon -> sunset ---- */
@@ -2370,7 +2372,7 @@ d.querySelector(".popclose").addEventListener("click",function(){d.close();});d.
 <style>#updBar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:12px;background:#1e2340;color:#fff;border-radius:999px;padding:10px 12px 10px 20px;font-weight:700;font-size:16px;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:calc(100vw - 32px)}#updBar[hidden]{display:none}#updBar button{font:inherit;border:0;border-radius:999px;padding:8px 16px;background:#f0c64a;color:#2a2200;cursor:pointer}</style>
 <script>
 (function(){
-  var V="9e5176cc06"; if(V.indexOf("BUILD")>=0||location.protocol==="file:") return;
+  var V="e84d615b70"; if(V.indexOf("BUILD")>=0||location.protocol==="file:") return;
   var bar=document.getElementById("updBar"), K="sgUpdScroll";
   try{var sv=JSON.parse(sessionStorage.getItem(K)||"null");if(sv&&sv.h===location.hash){sessionStorage.removeItem(K);addEventListener("load",function(){setTimeout(function(){scrollTo(0,sv.y);},150);});}}catch(e){}
   function busy(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return true;if(document.querySelector("dialog[open]"))return true;var f=document.getElementById("lgForm");if(f&&(f.amt.value||f.place.value||f.item.value))return true;return false;}
