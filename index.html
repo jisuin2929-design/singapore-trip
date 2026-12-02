@@ -964,6 +964,14 @@ img.zoomable{cursor:zoom-in}
         <div class="arrow"><span class="dur">6시간 15분</span><span aria-hidden="true">→</span></div>
         <div class="end r"><div class="t">05:45</div><div class="d">12/6(일) 인천 도착</div></div>
       </div></div></div>
+<style>.bagc h3{margin:0 0 8px;font-size:19px}.bagt{width:100%;border-collapse:collapse;font-size:16px}.bagt th{font-size:14px;color:#666;text-align:left;padding:4px 6px}.bagt td{padding:8px 6px;border-top:1px solid #ddd;vertical-align:top}.bagt td small{display:block;font-size:13px;color:#666}.bagt tr.back td{background:#fff4f0}.bagn{margin:8px 0 0;font-size:15px;color:#b0413e}#flight>.bagc,#flight2>.bagc{grid-column:1 / -1}</style>
+    <div class="card bagc">
+      <h3>🧳 짐 무게 (1명 기준)</h3>
+      <table class="bagt"><tr><th></th><th>부치는 짐</th><th>들고 타는 짐</th></tr>
+      <tr><td><b>가는 날</b><small>KE645 프레스티지</small></td><td><b>2개</b> · 개당 <b>32kg</b></td><td>2개 합쳐 <b>18kg</b></td></tr>
+      <tr class="back"><td><b>오는 날</b><small>KE644 일반석</small></td><td><b>1개</b> · <b>23kg</b></td><td>1개 <b>10kg</b> + 작은 가방</td></tr></table>
+      <p class="bagn">⚠️ 오는 날이 더 적어요. 기념품 사면 무게 조심! 부치는 가방은 가로+세로+높이 합이 158cm 이하예요.</p>
+    </div>
     <div class="card wifi">
       <h3 style="margin:0;font-size:19px">📶 기내 와이파이 무료 (가는 날·오는 날 둘 다)</h3>
       <p style="margin:6px 0 0;font-size:17px">스타링크 와이파이라 카톡·영상도 돼요.</p>
@@ -1233,6 +1241,13 @@ img.zoomable{cursor:zoom-in}
         <div class="arrow"><span class="dur">6시간 15분</span><span aria-hidden="true">→</span></div>
         <div class="end r"><div class="t">05:45</div><div class="d">12/6(일) 인천 도착</div></div>
       </div></div></div>
+    <div class="card bagc">
+      <h3>🧳 짐 무게 (1명 기준)</h3>
+      <table class="bagt"><tr><th></th><th>부치는 짐</th><th>들고 타는 짐</th></tr>
+      <tr><td><b>가는 날</b><small>KE645 프레스티지</small></td><td><b>2개</b> · 개당 <b>32kg</b></td><td>2개 합쳐 <b>18kg</b></td></tr>
+      <tr class="back"><td><b>오는 날</b><small>KE644 일반석</small></td><td><b>1개</b> · <b>23kg</b></td><td>1개 <b>10kg</b> + 작은 가방</td></tr></table>
+      <p class="bagn">⚠️ 오는 날이 더 적어요. 기념품 사면 무게 조심! 부치는 가방은 가로+세로+높이 합이 158cm 이하예요.</p>
+    </div>
     <div class="card wifi">
       <h3 style="margin:0;font-size:19px">📶 기내 와이파이 무료 (가는 날·오는 날 둘 다)</h3>
       <p style="margin:6px 0 0;font-size:17px">스타링크 와이파이라 카톡·영상도 돼요.</p>
@@ -1794,7 +1809,7 @@ m.querySelectorAll("button.st").forEach(function(b){b.addEventListener("click",f
 <script>
 (function(){
   var G={"before":["출발 전에 확인할 것",["prep"]],"flight":["비행기",["flight"]],"flight2":["비행기",["flight2"]],"plan":["일정",["plannav", "d1202", "d1203", "d1204", "d1205", "d1206"]],"hotel":["숙소",["hotel"]],"eat":["식사 메뉴",["meals", "food"]],"docs":["예약 확인서",["docs"]],"weather":["날씨",["weather"]],"prep":["준비물",["pack"]],"docsprep":["예약 확인서 · 준비물",["docs","pack"]],"money":["가계부",["ledger"]],"know":["알아둘 것",["info", "manners", "tips"]],"gift":["기념품",["souvenir"]],"intro":["싱가포르 소개",["intro"]]}, mq=matchMedia("all"), b=document.body;
-  var F2=Date.now()<Date.parse("2026-12-02T14:00:00+09:00");
+  var F2=false;
   function setF(){var h=location.hash;var two=h==="#g-flight2"||h==="#flight2"?true:(h==="#g-flight"||h==="#flight"?false:F2);b.classList.toggle("f2",two);
     document.querySelectorAll('a[href="#g-flight"],a[href="#g-flight2"],nav a[href="#flight"],nav a[href="#flight2"]').forEach(function(x){if(x.closest("#flight,#flight2"))return;var g=x.getAttribute("href").indexOf("#g-")===0;x.setAttribute("href",(g?"#g-":"#")+(F2?"flight2":"flight"));});}
   setF(); window.addEventListener("hashchange",setF);
@@ -2356,7 +2371,7 @@ d.querySelector(".popclose").addEventListener("click",function(){d.close();});d.
 <style>#updBar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:12px;background:#1e2340;color:#fff;border-radius:999px;padding:10px 12px 10px 20px;font-weight:700;font-size:16px;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:calc(100vw - 32px)}#updBar[hidden]{display:none}#updBar button{font:inherit;border:0;border-radius:999px;padding:8px 16px;background:#f0c64a;color:#2a2200;cursor:pointer}</style>
 <script>
 (function(){
-  var V="f205b77b42"; if(V.indexOf("BUILD")>=0||location.protocol==="file:") return;
+  var V="cb7e9282a0"; if(V.indexOf("BUILD")>=0||location.protocol==="file:") return;
   var bar=document.getElementById("updBar"), K="sgUpdScroll";
   try{var sv=JSON.parse(sessionStorage.getItem(K)||"null");if(sv&&sv.h===location.hash){sessionStorage.removeItem(K);addEventListener("load",function(){setTimeout(function(){scrollTo(0,sv.y);},150);});}}catch(e){}
   function busy(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return true;if(document.querySelector("dialog[open]"))return true;var f=document.getElementById("lgForm");if(f&&(f.amt.value||f.place.value||f.item.value))return true;return false;}
