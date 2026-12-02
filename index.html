@@ -1832,6 +1832,7 @@ m.querySelectorAll("button.st").forEach(function(b){b.addEventListener("click",f
 </dialog>
 <script>
 (function(){try{
+  return; // 출발 전 팝업 끝 (12/3 사용자 요청)
   var d=document.getElementById("prepPop"); if(!d||!d.showModal) return;
   var kst=new Date(Date.now()+9*3600e3).toISOString().slice(0,10); if(kst>"2026-12-02") return;
   try{if(localStorage.getItem("sgPrepPop")==="no") return;}catch(e){}
@@ -2361,7 +2362,7 @@ d.querySelector(".popclose").addEventListener("click",function(){d.close();});d.
 <style>#updBar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:12px;background:#1e2340;color:#fff;border-radius:999px;padding:10px 12px 10px 20px;font-weight:700;font-size:16px;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:calc(100vw - 32px)}#updBar[hidden]{display:none}#updBar button{font:inherit;border:0;border-radius:999px;padding:8px 16px;background:#f0c64a;color:#2a2200;cursor:pointer}</style>
 <script>
 (function(){
-  var V="8dba4cdd09"; if(V.indexOf("BUILD")>=0||location.protocol==="file:") return;
+  var V="fcfd4e0b90"; if(V.indexOf("BUILD")>=0||location.protocol==="file:") return;
   var bar=document.getElementById("updBar"), K="sgUpdScroll";
   try{var sv=JSON.parse(sessionStorage.getItem(K)||"null");if(sv&&sv.h===location.hash){sessionStorage.removeItem(K);addEventListener("load",function(){setTimeout(function(){scrollTo(0,sv.y);},150);});}}catch(e){}
   function busy(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return true;if(document.querySelector("dialog[open]"))return true;var f=document.getElementById("lgForm");if(f&&(f.amt.value||f.place.value||f.item.value))return true;return false;}
@@ -2399,6 +2400,30 @@ body.tabs-on[data-g="plan"]:not(.at-home) #gday:not(:empty){background:transpare
 @media (max-width:1079px){body.tabs-on[data-g="plan"]:not(.at-home) #gtitle{display:none}#gday .gdc{font-size:13px;padding:4px 7px}}
 </style>
 <style>.hmapfig{margin:10px 0 8px;display:grid;gap:6px}.hmapfig img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}.hmapfig figcaption{font-size:14px;color:var(--muted)}</style>
+<dialog id="todayPop" class="pop" aria-labelledby="todayT">
+  <h2 id="todayT"></h2>
+  <p class="tdsub"></p>
+  <div class="popbtns"><button type="button" class="popnever">닫기</button><button type="button" class="popclose">일정 보러 가기 ›</button></div>
+</dialog>
+<style>#todayPop{width:min(420px,calc(100vw - 32px))}#todayPop h2{margin:0 0 6px}#todayPop .tdsub{margin:0;color:var(--muted,#555);font-size:18px}</style>
+<script>
+(function(){try{
+  var d=document.getElementById("todayPop"); if(!d||!d.showModal) return;
+  var n=new Date(), m=n.getMonth()+1, dd=n.getDate();
+  if(n.getFullYear()!==2026||m!==12||dd<2||dd>6) return;
+  var id="d120"+dd, a=document.querySelector('.pnav a[data-day="'+id+'"]'); if(!a) return;
+  var h=(location.hash||"").slice(1); if(h&&h!=="home") return;
+  try{if(sessionStorage.getItem("sgToday")===id) return; sessionStorage.setItem("sgToday",id);}catch(e){}
+  var wd="일월화수목금토"[n.getDay()], sm=a.querySelector("small"), theme=sm?sm.textContent.split("·").pop().trim():"";
+  d.querySelector("h2").textContent="📅 오늘은 12/"+dd+"("+wd+")";
+  d.querySelector(".tdsub").textContent=(theme?theme+" · ":"")+"오늘 일정 바로 볼까요?";
+  d.querySelector(".popclose").textContent="12/"+dd+" 일정 바로가기";
+  d.querySelector(".popnever").onclick=function(){d.close();};
+  d.querySelector(".popclose").onclick=function(){d.close();location.hash="#g-plan";setTimeout(function(){a.click();},250);};
+  d.addEventListener("click",function(e){if(e.target===d)d.close();});
+  setTimeout(function(){d.showModal();try{d.querySelector(".popclose").focus({preventScroll:true});}catch(e){}},300);
+}catch(e){}})();
+</script>
 
 </body>
 </html>
