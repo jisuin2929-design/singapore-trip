@@ -2211,11 +2211,12 @@ var t=0;(function w(){if(window.L&&L.map)return draw();if(++t===20&&!document.qu
     used.forEach(function(c){var t=sum(rows.filter(function(r){return cat(r)===c;}));C+='<tr><td>'+esc(c)+'<div class="lgbar" style="width:'+Math.max(4,Math.round(t.w/max*100))+'%"></div></td><td>'+fS(t.s)+'</td><td>'+fW(t.w)+'</td></tr>';});
     C+='</tbody><tfoot><tr><td>합계</td><td>'+fS(all.s)+'</td><td>'+fW(all.w)+'</td></tr></tfoot></table>';
     $("lgCats").innerHTML=used.length?C:'<p class="lgempty">아직 없어요.</p>';
-    var ds=DAYS.filter(function(d){return rows.some(function(r){return r.day===d;});});
-    var G='<table class="lgt"><thead><tr><th>항목</th>'+ds.map(function(d){return '<th>'+esc(d)+'</th>';}).join("")+'</tr></thead><tbody>';
-    used.forEach(function(c){G+='<tr><td>'+esc(c)+'</td>'+ds.map(function(d){var t=sum(rows.filter(function(r){return r.day===d&&cat(r)===c;}));return '<td>'+(t.w?fS(t.s)+'<small>'+fW(t.w)+'</small>':'-')+'</td>';}).join("")+'</tr>';});
-    G+='</tbody><tfoot><tr><td>합계</td>'+ds.map(function(d){var t=sum(rows.filter(function(r){return r.day===d;}));return '<td>'+fS(t.s)+'<small>'+fW(t.w)+'</small></td>';}).join("")+'</tr></tfoot></table>';
-    $("lgGrid").innerHTML=used.length?G:'<p class="lgempty">아직 없어요.</p>';
+    var G="";DAYS.forEach(function(d){var dr=rows.filter(function(r){return r.day===d;});G+='<div class="lgdblk"><h4>'+esc(d)+'</h4>';
+      if(!dr.length){G+='<p class="lgempty">아직 없어요.</p></div>';return;}
+      var dt=sum(dr);G+='<table class="lgt"><tbody>';
+      used.forEach(function(c){var t=sum(dr.filter(function(r){return cat(r)===c;}));if(!t.w)return;G+='<tr><td>'+esc(c)+'</td><td>'+fS(t.s)+'</td><td>'+fW(t.w)+'</td></tr>';});
+      G+='</tbody><tfoot><tr><td>합계</td><td>'+fS(dt.s)+'</td><td>'+fW(dt.w)+'</td></tr></tfoot></table></div>';});
+    $("lgGrid").innerHTML=G;
     // custom categories into select
     renderPlan();
     var sel=$("lgForm").cat;rows.forEach(function(r){var c=cat(r);if(CATS.indexOf(c)<0&&![].some.call(sel.options,function(o){return o.value===c;})){var o=document.createElement("option");o.textContent=c;sel.insertBefore(o,sel.querySelector('option[value="__new"]'));}});
@@ -2362,7 +2363,7 @@ d.querySelector(".popclose").addEventListener("click",function(){d.close();});d.
 <style>#updBar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:12px;background:#1e2340;color:#fff;border-radius:999px;padding:10px 12px 10px 20px;font-weight:700;font-size:16px;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:calc(100vw - 32px)}#updBar[hidden]{display:none}#updBar button{font:inherit;border:0;border-radius:999px;padding:8px 16px;background:#f0c64a;color:#2a2200;cursor:pointer}</style>
 <script>
 (function(){
-  var V="0d710de0e5"; if(V.indexOf("BUILD")>=0||location.protocol==="file:") return;
+  var V="ff4d93f7b1"; if(V.indexOf("BUILD")>=0||location.protocol==="file:") return;
   var bar=document.getElementById("updBar"), K="sgUpdScroll";
   try{var sv=JSON.parse(sessionStorage.getItem(K)||"null");if(sv&&sv.h===location.hash){sessionStorage.removeItem(K);addEventListener("load",function(){setTimeout(function(){scrollTo(0,sv.y);},150);});}}catch(e){}
   function busy(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return true;if(document.querySelector("dialog[open]"))return true;var f=document.getElementById("lgForm");if(f&&(f.amt.value||f.place.value||f.item.value))return true;return false;}
@@ -2425,6 +2426,7 @@ body.tabs-on[data-g="plan"]:not(.at-home) #gday:not(:empty){background:transpare
 }catch(e){}})();
 </script>
 <style>.lgprow{grid-template-columns:5.6em 1fr}.lgprow input.ptm{font:inherit;font-weight:700;font-size:15px;width:100%;min-width:0;padding:4px 2px;border:1px solid var(--line,#ccc);border-radius:8px;background:var(--surface,#fff);color:inherit}.lgprow input.ptm::-webkit-calendar-picker-indicator{display:none}</style>
+<style>.lgdblk{margin:0 0 14px}.lgdblk h4{margin:10px 0 4px;font-size:17px;color:var(--orchid,#8a3d6b)}.lgdblk .lgempty{margin:0;font-size:14px}</style>
 
 </body>
 </html>
