@@ -2173,7 +2173,7 @@ var t=0;(function w(){if(window.L&&L.map)return draw();if(++t===20&&!document.qu
   function pull(){
     if(!SYNC_URL){$("lgSync").textContent="지금은 이 기기에만 저장돼요.";render();return;}
     $("lgSync").textContent="불러오는 중…";
-    api({action:"list"}).then(function(d){if(d&&d.rows){rows=d.rows.map(fixRow);saveLocal();}$("lgSync").textContent="✓ 가족 모두 같이 보는 가계부예요. (마지막 불러오기 "+new Date().toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit"})+")";render();})
+    api({action:"list"}).then(function(d){if(d&&d.rows){var old={};rows.forEach(function(r){old[r.id]=r;});rows=d.rows.map(fixRow).map(function(r){var o=old[r.id];["time","place","day","who","item"].forEach(function(k){if((r[k]==null||r[k]==="")&&o&&o[k])r[k]=o[k];});if(!r.time){var m=String(r.id).match(/^plan_(p\d+)_/);if(m){var p=PLAN.filter(function(x){return x.k===m[1];})[0];if(p)r.time=p.time;}}return r;});saveLocal();}$("lgSync").textContent="✓ 가족 모두 같이 보는 가계부예요. (마지막 불러오기 "+new Date().toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit"})+")";render();})
       .catch(function(){$("lgSync").textContent="⚠ 인터넷 연결을 확인해 주세요. 이 기기에 저장된 내용만 보여요.";render();});
   }
   function fixRow(r){
@@ -2268,8 +2268,8 @@ var t=0;(function w(){if(window.L&&L.map)return draw();if(++t===20&&!document.qu
   function renderPlan(){
     var ds=DAYS.slice(0,5);if(!pday){var n=sgNow().day;pday=ds.indexOf(n)>0?n:"미리 결제";}
     $("lgPDays").innerHTML=ds.map(function(d){var all=PLAN.filter(function(p){return p.day===d;}),dn=all.filter(done).length;if(!all.length)return "";return '<button type="button" data-d="'+d+'" class="'+(d===pday?"on":"")+'">'+d+' <small>'+dn+'/'+all.length+'</small></button>';}).join("");
-    $("lgPlan").innerHTML=PLAN.filter(function(p){return p.day===pday;}).map(function(p){var d=done(p);
-      return '<div class="lgprow'+(d?" done":"")+'" data-k="'+p.k+'">'+(d?'<span class="tm">'+esc(p.time)+'</span>':'<input type="text" inputmode="numeric" maxlength="5" class="tm ptm" aria-label="결제 시간" placeholder="00:00" value="'+esc(p.time)+'">')+'<div><div class="t">'+esc(p.place)+'</div><div class="m">'+esc(p.cat)+' · '+esc(p.item)+(p.doc?' · <a class="lnk" href="#" data-doc="'+p.doc+'">🧾 영수증</a>':'')+'</div></div>'
+    var todo=PLAN.filter(function(p){return p.day===pday&&!done(p);});$("lgPlan").innerHTML=todo.length?"":'<p class="lgempty">이 날 일정에 있던 건 다 적었어요 ✓</p>';if(!todo.length)return;$("lgPlan").innerHTML=todo.map(function(p){var d=false;
+      return '<div class="lgprow'+(d?" done":"")+'" data-k="'+p.k+'">'+(d?'<span class="tm">'+esc(p.time)+'</span>':'<input type="time" class="tm ptm" aria-label="결제 시간" value="'+esc(p.time)+'">')+'<div><div class="t">'+esc(p.place)+'</div><div class="m">'+esc(p.cat)+' · '+esc(p.item)+(p.doc?' · <a class="lnk" href="#" data-doc="'+p.doc+'">🧾 영수증</a>':'')+'</div></div>'
        +(d?'<div class="ctl"><span class="ok">✓ 적었어요</span></div>':'<div class="ctl"><input inputmode="decimal" value="'+(p.amt||"")+'" placeholder="금액"><span class="cu">'+(p.cur==="SGD"?"S$":"원")+'</span><select class="pwho" aria-label="누가 냈나요"><option value="">누가?</option><option>현호</option><option>경희</option><option>수인</option><option>혜인</option></select><button type="button">저장</button></div>')+'</div>';}).join("");
   }
   function done(p){return rows.some(function(r){return String(r.id).indexOf("plan_"+p.k+"_")===0;});}
@@ -2381,7 +2381,7 @@ d.querySelector(".popclose").addEventListener("click",function(){d.close();});d.
 <style>#updBar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:12px;background:#1e2340;color:#fff;border-radius:999px;padding:10px 12px 10px 20px;font-weight:700;font-size:16px;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:calc(100vw - 32px)}#updBar[hidden]{display:none}#updBar button{font:inherit;border:0;border-radius:999px;padding:8px 16px;background:#f0c64a;color:#2a2200;cursor:pointer}</style>
 <script>
 (function(){
-  var V="dfbc11f9cd"; if(V.indexOf("BUILD")>=0||location.protocol==="file:") return;
+  var V="80ce1601ea"; if(V.indexOf("BUILD")>=0||location.protocol==="file:") return;
   var bar=document.getElementById("updBar"), K="sgUpdScroll";
   try{var sv=JSON.parse(sessionStorage.getItem(K)||"null");if(sv&&sv.h===location.hash){sessionStorage.removeItem(K);addEventListener("load",function(){setTimeout(function(){scrollTo(0,sv.y);},150);});}}catch(e){}
   function busy(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return true;if(document.querySelector("dialog[open]"))return true;var f=document.getElementById("lgForm");if(f&&(f.amt.value||f.place.value||f.item.value))return true;return false;}
@@ -2443,7 +2443,7 @@ body.tabs-on[data-g="plan"]:not(.at-home) #gday:not(:empty){background:transpare
   setTimeout(function(){d.showModal();try{d.querySelector(".popclose").focus({preventScroll:true});}catch(e){}},300);
 }catch(e){}})();
 </script>
-<style>.lgprow{grid-template-columns:4em 1fr}.lgprow input.ptm{-webkit-appearance:none;appearance:none;box-sizing:border-box;font:inherit;font-weight:700;font-size:15px;width:4em;min-width:0;max-width:4em;text-align:center;padding:5px 0;border:1px solid var(--line,#ccc);border-radius:8px;background:var(--surface,#fff);color:inherit}.lgprow input.ptm::-webkit-calendar-picker-indicator{display:none}</style>
+<style>.lgprow{grid-template-columns:5.2em minmax(0,1fr)}.lgprow input.ptm{-webkit-appearance:none;appearance:none;display:block;box-sizing:border-box;width:5.2em;min-width:0;max-width:5.2em;height:2.2em;font:inherit;font-weight:700;font-size:14px;text-align:center;padding:0 2px;border:1px solid var(--line,#ccc);border-radius:8px;background:var(--surface,#fff);color:inherit}.lgprow input.ptm::-webkit-date-and-time-value{text-align:center}.lgprow input.ptm::-webkit-calendar-picker-indicator{display:none}</style>
 <style>.lgdblk{margin:0 0 14px}.lgdblk h4{margin:10px 0 4px;font-size:17px;color:var(--orchid,#8a3d6b)}.lgdblk .lgempty{margin:0;font-size:14px}</style>
 
 </body>
