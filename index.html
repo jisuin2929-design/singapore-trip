@@ -932,6 +932,7 @@ img.zoomable{cursor:zoom-in}
         <li><b>어디</b><span>제2터미널 <b>공식 주차대행 (아마노)</b> <small>단기주차장 지하1층 서편 접수장</small></span></li>
         <li><b>가는 길</b><span>터미널로 들어오면서 <b>파란색 바닥선 '주차대행' 전용 차선</b>을 따라가요. 단기주차장 <b>지하1층</b>으로 들어가 <b>가장 오른쪽</b>으로 가요. <small>(3층 출국장 도로에서는 맡길 수 없어요)</small></span></li>
         <li><b>맡기기</b><span><b>110~112번</b> 접수장에서 파란 '공식 주차대행' 옷 입은 직원에게 차를 맡겨요. 접수증은 <b>문자·알림톡</b>으로 와요.</span></li>
+        <li><b>짐은?</b><span>3층에서 <b>먼저 안 내려도 돼요.</b> 다 같이 차 타고 지하1층 접수장까지 가서, 짐 들고 같이 걸어가면 돼요. 단기주차장은 <b>건물 안이라 실내로</b> 터미널까지 이어져요.</span></li>
         <li><b>터미널까지</b><span>접수장에서 짐을 들고 <b>'출국장(Departures)' 표지판</b>을 따라 교통센터 쪽으로 걸어가요. 엘리베이터로 <b>3층 출국장</b>까지 올라가면 돼요. <small>(걸어서 5~10분, 셔틀 필요 없어요)</small></span></li>
         <li><b>돌아올 때</b><span>짐을 찾고 1층 입국장에서 <b>지하1층</b>으로 내려가 <b>단기주차장 동편 210번 앞 주차대행 정산실</b>로 가요. 요금을 내면 차 키와 차가 있는 곳을 알려줘요. 차를 찾아 나가면 돼요.</span></li>
         <li><b>요금</b><span>대행료 2만 원 + 주차료(장기주차장 요금)를 <b>찾을 때 한꺼번에</b> 내요. <small>주차료는 무인정산기나 출구 톨게이트에서 내요.</small></span></li>
@@ -2350,7 +2351,7 @@ d.querySelector(".popclose").addEventListener("click",function(){d.close();});d.
 <style>#updBar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:12px;background:#1e2340;color:#fff;border-radius:999px;padding:10px 12px 10px 20px;font-weight:700;font-size:16px;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:calc(100vw - 32px)}#updBar[hidden]{display:none}#updBar button{font:inherit;border:0;border-radius:999px;padding:8px 16px;background:#f0c64a;color:#2a2200;cursor:pointer}</style>
 <script>
 (function(){
-  var V="66ab517ee7"; if(V.indexOf("BUILD")>=0||location.protocol==="file:") return;
+  var V="27785e9b2e"; if(V.indexOf("BUILD")>=0||location.protocol==="file:") return;
   var bar=document.getElementById("updBar"), K="sgUpdScroll";
   try{var sv=JSON.parse(sessionStorage.getItem(K)||"null");if(sv&&sv.h===location.hash){sessionStorage.removeItem(K);addEventListener("load",function(){setTimeout(function(){scrollTo(0,sv.y);},150);});}}catch(e){}
   function busy(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return true;if(document.querySelector("dialog[open]"))return true;var f=document.getElementById("lgForm");if(f&&(f.amt.value||f.place.value||f.item.value))return true;return false;}
