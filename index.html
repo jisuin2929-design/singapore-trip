@@ -1511,9 +1511,9 @@ img.zoomable{cursor:zoom-in}
       <li><span class="time">15:00</span><span class="what"><b>클라우드 포레스트</b><small>실내 폭포와 공룡 전시가 있는 시원한 돔. 1시간쯤 보기.</small></span></li>
       <li><span class="time">16:00</span><span class="what"><b>플라워 돔</b><small><span class="leg">🚶 바로 옆</span>꽃 정원 돔. 45분쯤 보기.</small></span></li>
       <li class="move"><span class="time">16:50</span><span class="what"><b>택시로 레벨33</b><small><span class="leg">🚕 택시 10분 · S$10~14</span>걸어가면 20~25분(마리나베이 샌즈 쇼핑몰 지나서).</small></span></li>
-      <li class="meal"><span class="time">17:30</span><span class="what"><b>레벨33 (LeVeL33) 저녁, 수제맥주<span class="pill meal">식사</span></b><small>마리나베이 파이낸셜센터 33층 맥주 양조장. 실내 자리 예약 완료(15분 넘게 늦으면 취소될 수 있음). 생맥주 샘플러로 여러 맛 조금씩 마셔 보기. <b>19시에 나오기.</b> <a class="lnk" href="menu.html#level33">메뉴·추천 주문 ›</a> <a class="lnk" href="#" data-doc="level33">📎 예약 확인서 ›</a><br>슬리퍼·쪼리·운동복 안 됨. 긴바지 입기.</small></span></li>
-      <li class="move"><span class="time">19:00</span><span class="what"><b>걸어서 리버크루즈 선착장으로</b><small><span class="leg">🚶 걸어서 17분 (힘들면 택시 7분)</span>아트사이언스 뮤지엄 앞 <b>베이프런트 노스</b> 선착장.</small></span></li>
-      <li><span class="time">19:20</span><span class="what"><b>리버크루즈 표 바꾸고 타기<span class="pill buy">현장 구매</span></b><small>트립닷컴에서 산 표(Water B)를 키오스크에서 바꾸기. 표는 오후에 날씨 보고 <b>20시 전에</b> 사기. 천둥 치면 배가 안 뜰 수 있음.</small></span></li>
+      <li class="meal"><span class="time">17:30</span><span class="what"><b>레벨33 (LeVeL33) 저녁, 수제맥주<span class="pill meal">식사</span></b><small>마리나베이 파이낸셜센터 33층 맥주 양조장. 실내 자리 예약 완료(15분 넘게 늦으면 취소될 수 있음). 생맥주 샘플러로 여러 맛 조금씩 마셔 보기. <strong>19시에 나오기.</strong> <a class="lnk" href="menu.html#level33">메뉴·추천 주문 ›</a> <a class="lnk" href="#" data-doc="level33">📎 예약 확인서 ›</a><br>슬리퍼·쪼리·운동복 안 됨. 긴바지 입기.</small></span></li>
+      <li class="move"><span class="time">19:00</span><span class="what"><b>걸어서 리버크루즈 선착장으로</b><small><span class="leg">🚶 걸어서 17분 (힘들면 택시 7분)</span>아트사이언스 뮤지엄 앞 <strong>베이프런트 노스</strong> 선착장.</small></span></li>
+      <li><span class="time">19:20</span><span class="what"><b>리버크루즈 표 바꾸고 타기<span class="pill buy">현장 구매</span></b><small>트립닷컴에서 산 표(Water B)를 키오스크에서 바꾸기. 표는 오후에 날씨 보고 <strong>20시 전에</strong> 사기. 천둥 치면 배가 안 뜰 수 있음.</small></span></li>
       <li><span class="time">20:00</span><span class="what"><b>배 위에서 레이저쇼 (스펙트라)</b><small>마리나베이 샌즈 앞 물 위에서 레이저·분수 쇼 보기. 20:30쯤 내리기.</small></span></li>
       <li><span class="time">20:50</span><span class="what"><b>가든스 크리스마스 원더랜드</b><small><span class="leg">🚶 걸어서 15~20분</span>크리스마스 불빛 축제 구경. 표는 20:30~21:30 입장.</small></span></li>
       <li><span class="time">21:35</span><span class="what"><b>가든 랩소디</b><small>슈퍼트리에 음악과 함께 불이 켜지고 하늘에서 눈이 내리는 쇼.</small></span></li>
@@ -2381,7 +2381,7 @@ d.querySelector(".popclose").addEventListener("click",function(){d.close();});d.
 <style>#updBar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:12px;background:#1e2340;color:#fff;border-radius:999px;padding:10px 12px 10px 20px;font-weight:700;font-size:16px;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:calc(100vw - 32px)}#updBar[hidden]{display:none}#updBar button{font:inherit;border:0;border-radius:999px;padding:8px 16px;background:#f0c64a;color:#2a2200;cursor:pointer}</style>
 <script>
 (function(){
-  var V="a05954f8be"; if(V.indexOf("BUILD")>=0||location.protocol==="file:") return;
+  var V="157c23ad13"; if(V.indexOf("BUILD")>=0||location.protocol==="file:") return;
   var bar=document.getElementById("updBar"), K="sgUpdScroll";
   try{var sv=JSON.parse(sessionStorage.getItem(K)||"null");if(sv&&sv.h===location.hash){sessionStorage.removeItem(K);addEventListener("load",function(){setTimeout(function(){scrollTo(0,sv.y);},150);});}}catch(e){}
   function busy(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return true;if(document.querySelector("dialog[open]"))return true;var f=document.getElementById("lgForm");if(f&&(f.amt.value||f.place.value||f.item.value))return true;return false;}
