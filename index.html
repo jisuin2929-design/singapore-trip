@@ -1500,7 +1500,7 @@ img.zoomable{cursor:zoom-in}
     <div class="wx"><span class="ico" aria-hidden="true">☀️</span><span class="temp">26~31℃ <small>대체로 맑고 더워요</small></span><p class="wxparts"><span>오전 맑음</span><span>오후 맑음</span><span>저녁 맑음</span></p><p>대체로 맑고 낮에 31℃까지 올라요. 소나기 가능성은 낮지만(20%) 접는 우산은 챙겨요. 밤 배와 야외 쇼 보기에는 좋은 날씨예요.</p></div>
     <div class="photos"><figure class="ph"><img src="img/sp-merlion.jpg" alt="머라이언 공원과 마리나베이 샌즈" loading="lazy"><figcaption>머라이언 공원</figcaption></figure><figure class="ph"><img src="img/sp-wonderland.jpg" alt="가든스 바이 더 베이 크리스마스 원더랜드" loading="lazy"><figcaption>크리스마스 원더랜드</figcaption></figure></div>
     <ol class="timeline">
-      <li class="meal"><span class="time">09:30</span><span class="what"><b>호텔 아침 식사<span class="pill meal">식사</span></b><small>새벽에 들어왔으니 푹 자고 천천히 먹기.</small></span></li>
+      <li class="meal"><span class="time">09:00</span><span class="what"><b>호텔 아침 식사<span class="pill meal">식사</span></b></span></li>
       <li class="move"><span class="time">11:00</span><span class="what"><b>두짓타니 체크아웃, 풀러턴에 짐 맡기기</b><small><span class="leg">🚕 택시 20~25분 · S$20~25</span></small></span></li>
       <li><span class="time">11:40</span><span class="what"><b>머라이언 공원</b><small><span class="leg">🚶 걸어서 3분 (호텔 바로 앞)</span>사자상 앞에서 가족사진 찍고 산책하기.</small></span></li>
       <li><span class="time">12:00</span><span class="what"><b>에스플러네이드 옥상 정원 (시간 되면)</b><small><span class="leg">🚶 걸어서 10분</span>두리안 모양 공연장 4층 옥상, 무료 마리나베이 전망. 시간이 빠듯하면 건너뛰기.</small></span></li>
@@ -2381,7 +2381,7 @@ d.querySelector(".popclose").addEventListener("click",function(){d.close();});d.
 <style>#updBar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:12px;background:#1e2340;color:#fff;border-radius:999px;padding:10px 12px 10px 20px;font-weight:700;font-size:16px;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:calc(100vw - 32px)}#updBar[hidden]{display:none}#updBar button{font:inherit;border:0;border-radius:999px;padding:8px 16px;background:#f0c64a;color:#2a2200;cursor:pointer}</style>
 <script>
 (function(){
-  var V="80f08281a3"; if(V.indexOf("BUILD")>=0||location.protocol==="file:") return;
+  var V="a05954f8be"; if(V.indexOf("BUILD")>=0||location.protocol==="file:") return;
   var bar=document.getElementById("updBar"), K="sgUpdScroll";
   try{var sv=JSON.parse(sessionStorage.getItem(K)||"null");if(sv&&sv.h===location.hash){sessionStorage.removeItem(K);addEventListener("load",function(){setTimeout(function(){scrollTo(0,sv.y);},150);});}}catch(e){}
   function busy(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return true;if(document.querySelector("dialog[open]"))return true;var f=document.getElementById("lgForm");if(f&&(f.amt.value||f.place.value||f.item.value))return true;return false;}
