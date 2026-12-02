@@ -2381,7 +2381,7 @@ d.querySelector(".popclose").addEventListener("click",function(){d.close();});d.
 <style>#updBar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:12px;background:#1e2340;color:#fff;border-radius:999px;padding:10px 12px 10px 20px;font-weight:700;font-size:16px;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:calc(100vw - 32px)}#updBar[hidden]{display:none}#updBar button{font:inherit;border:0;border-radius:999px;padding:8px 16px;background:#f0c64a;color:#2a2200;cursor:pointer}</style>
 <script>
 (function(){
-  var V="80ce1601ea"; if(V.indexOf("BUILD")>=0||location.protocol==="file:") return;
+  var V="ff8e770a3b"; if(V.indexOf("BUILD")>=0||location.protocol==="file:") return;
   var bar=document.getElementById("updBar"), K="sgUpdScroll";
   try{var sv=JSON.parse(sessionStorage.getItem(K)||"null");if(sv&&sv.h===location.hash){sessionStorage.removeItem(K);addEventListener("load",function(){setTimeout(function(){scrollTo(0,sv.y);},150);});}}catch(e){}
   function busy(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return true;if(document.querySelector("dialog[open]"))return true;var f=document.getElementById("lgForm");if(f&&(f.amt.value||f.place.value||f.item.value))return true;return false;}
@@ -2445,6 +2445,19 @@ body.tabs-on[data-g="plan"]:not(.at-home) #gday:not(:empty){background:transpare
 </script>
 <style>.lgprow{grid-template-columns:5.2em minmax(0,1fr)}.lgprow input.ptm{-webkit-appearance:none;appearance:none;display:block;box-sizing:border-box;width:5.2em;min-width:0;max-width:5.2em;height:2.2em;font:inherit;font-weight:700;font-size:14px;text-align:center;padding:0 2px;border:1px solid var(--line,#ccc);border-radius:8px;background:var(--surface,#fff);color:inherit}.lgprow input.ptm::-webkit-date-and-time-value{text-align:center}.lgprow input.ptm::-webkit-calendar-picker-indicator{display:none}</style>
 <style>.lgdblk{margin:0 0 14px}.lgdblk h4{margin:10px 0 4px;font-size:17px;color:var(--orchid,#8a3d6b)}.lgdblk .lgempty{margin:0;font-size:14px}</style>
+<style>.dfold{display:block;width:100%;margin:10px 0 0;padding:12px;font:inherit;font-weight:800;font-size:16px;border-radius:14px;border:1px solid var(--line,#ddd);background:var(--surface,#fff);color:var(--ink,#222);cursor:pointer}.dfwrap[hidden]{display:none}</style>
+<script>
+(function(){try{
+  var sec=document.getElementById("d1202");if(!sec)return;var head=sec.querySelector(".dayhead");if(!head)return;
+  var w=document.createElement("div");w.className="dfwrap";w.hidden=true;
+  [].slice.call(sec.children).forEach(function(c){if(c!==head)w.appendChild(c);});
+  var open=document.createElement("button");open.type="button";open.className="dfold";open.textContent="▼ 12/2 출발일 일정 펼치기";
+  var close=document.createElement("button");close.type="button";close.className="dfold";close.textContent="▲ 접기";
+  w.appendChild(close);sec.appendChild(open);sec.appendChild(w);
+  open.onclick=function(){w.hidden=false;open.hidden=true;};
+  close.onclick=function(){w.hidden=true;open.hidden=false;sec.scrollIntoView({block:"start"});};
+}catch(e){}})();
+</script>
 
 </body>
 </html>
