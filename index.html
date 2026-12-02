@@ -964,13 +964,11 @@ img.zoomable{cursor:zoom-in}
         <div class="arrow"><span class="dur">6시간 15분</span><span aria-hidden="true">→</span></div>
         <div class="end r"><div class="t">05:45</div><div class="d">12/6(일) 인천 도착</div></div>
       </div></div></div>
-<style>.bagc h3{margin:0 0 8px;font-size:19px}.bagt{width:100%;border-collapse:collapse;font-size:16px}.bagt th{font-size:14px;color:#666;text-align:left;padding:4px 6px}.bagt td{padding:8px 6px;border-top:1px solid #ddd;vertical-align:top}.bagt td small{display:block;font-size:13px;color:#666}.bagt tr.back td{background:#fff4f0}.bagn{margin:8px 0 0;font-size:15px;color:#b0413e}#flight>.bagc,#flight2>.bagc{grid-column:1 / -1}</style>
+<style>.bagc h3{margin:0 0 8px;font-size:19px}.bagt{width:100%;border-collapse:collapse;font-size:16px}.bagt th{font-size:14px;color:#666;text-align:left;padding:4px 6px}.bagt td{padding:8px 6px;border-top:1px solid #ddd;vertical-align:top}.bagt td small{display:block;font-size:13px;color:#666}.bagt tr.back td{background:#fff4f0}.bagl{margin:4px 0;font-size:20px}.bagl.back b{color:#b0413e}#flight>.bagc,#flight2>.bagc{grid-column:1 / -1}</style>
     <div class="card bagc">
-      <h3>🧳 짐 무게 (1명 기준)</h3>
-      <table class="bagt"><tr><th></th><th>부치는 짐</th><th>들고 타는 짐</th></tr>
-      <tr><td><b>가는 날</b><small>KE645 프레스티지</small></td><td><b>2개</b> · 개당 <b>32kg</b></td><td>2개 합쳐 <b>18kg</b></td></tr>
-      <tr class="back"><td><b>오는 날</b><small>KE644 일반석</small></td><td><b>1개</b> · <b>23kg</b></td><td>1개 <b>10kg</b> + 작은 가방</td></tr></table>
-      <p class="bagn">⚠️ 오는 날이 더 적어요. 기념품 사면 무게 조심! 부치는 가방은 가로+세로+높이 합이 158cm 이하예요.</p>
+      <h3>🧳 부치는 짐 (1명)</h3>
+      <p class="bagl">가는 날 <b>2개 · 각 32kg</b></p>
+      <p class="bagl back">오는 날 <b>1개 · 23kg</b></p>
     </div>
     <div class="card wifi">
       <h3 style="margin:0;font-size:19px">📶 기내 와이파이 무료 (가는 날·오는 날 둘 다)</h3>
@@ -1242,11 +1240,9 @@ img.zoomable{cursor:zoom-in}
         <div class="end r"><div class="t">05:45</div><div class="d">12/6(일) 인천 도착</div></div>
       </div></div></div>
     <div class="card bagc">
-      <h3>🧳 짐 무게 (1명 기준)</h3>
-      <table class="bagt"><tr><th></th><th>부치는 짐</th><th>들고 타는 짐</th></tr>
-      <tr><td><b>가는 날</b><small>KE645 프레스티지</small></td><td><b>2개</b> · 개당 <b>32kg</b></td><td>2개 합쳐 <b>18kg</b></td></tr>
-      <tr class="back"><td><b>오는 날</b><small>KE644 일반석</small></td><td><b>1개</b> · <b>23kg</b></td><td>1개 <b>10kg</b> + 작은 가방</td></tr></table>
-      <p class="bagn">⚠️ 오는 날이 더 적어요. 기념품 사면 무게 조심! 부치는 가방은 가로+세로+높이 합이 158cm 이하예요.</p>
+      <h3>🧳 부치는 짐 (1명)</h3>
+      <p class="bagl">가는 날 <b>2개 · 각 32kg</b></p>
+      <p class="bagl back">오는 날 <b>1개 · 23kg</b></p>
     </div>
     <div class="card wifi">
       <h3 style="margin:0;font-size:19px">📶 기내 와이파이 무료 (가는 날·오는 날 둘 다)</h3>
@@ -2371,7 +2367,7 @@ d.querySelector(".popclose").addEventListener("click",function(){d.close();});d.
 <style>#updBar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:12px;background:#1e2340;color:#fff;border-radius:999px;padding:10px 12px 10px 20px;font-weight:700;font-size:16px;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:calc(100vw - 32px)}#updBar[hidden]{display:none}#updBar button{font:inherit;border:0;border-radius:999px;padding:8px 16px;background:#f0c64a;color:#2a2200;cursor:pointer}</style>
 <script>
 (function(){
-  var V="cb7e9282a0"; if(V.indexOf("BUILD")>=0||location.protocol==="file:") return;
+  var V="1d89613c7a"; if(V.indexOf("BUILD")>=0||location.protocol==="file:") return;
   var bar=document.getElementById("updBar"), K="sgUpdScroll";
   try{var sv=JSON.parse(sessionStorage.getItem(K)||"null");if(sv&&sv.h===location.hash){sessionStorage.removeItem(K);addEventListener("load",function(){setTimeout(function(){scrollTo(0,sv.y);},150);});}}catch(e){}
   function busy(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return true;if(document.querySelector("dialog[open]"))return true;var f=document.getElementById("lgForm");if(f&&(f.amt.value||f.place.value||f.item.value))return true;return false;}
