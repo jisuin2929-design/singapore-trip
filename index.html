@@ -2215,7 +2215,7 @@ var t=0;(function w(){if(window.L&&L.map)return draw();if(++t===20&&!document.qu
       var t=sum(rs);
       L+='<div class="lgday"><span>'+esc(d)+'</span><span>'+fS(t.s)+' · '+fW(t.w)+'</span></div>';
       rs.forEach(function(r){var title=r.place||r.item||"";var memo=[cat(r),r.place&&r.item?r.item:"",r.who].filter(Boolean).map(esc).join(" · ");
-        L+='<div class="lgitem"><span class="tm">'+esc(r.time||"")+'</span><div><div class="t">'+esc(title)+'</div><div class="m">'+memo+'</div></div>'+both(S(r),W(r))+'<button type="button" class="lgdel" data-id="'+esc(r.id)+'">지우기</button></div>';});
+        L+='<div class="lgitem"><span class="tm">'+esc(r.time||"")+'</span><div><div class="t">'+esc(title)+'</div><div class="m">'+memo+'</div></div>'+(r.cur==="KRW"?'<span class="lgmoney">'+fW(W(r))+'<small>'+fS(S(r))+'</small></span>':both(S(r),W(r)))+'<button type="button" class="lgdel" data-id="'+esc(r.id)+'">지우기</button></div>';});
       D+='<tr><td>'+esc(d)+'</td><td>'+fS(t.s)+'</td><td>'+fW(t.w)+'</td></tr>';
     });
     D+='</tbody><tfoot><tr><td>합계</td><td>'+fS(all.s)+'</td><td>'+fW(all.w)+'</td></tr></tfoot></table>';
@@ -2381,7 +2381,7 @@ d.querySelector(".popclose").addEventListener("click",function(){d.close();});d.
 <style>#updBar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:12px;background:#1e2340;color:#fff;border-radius:999px;padding:10px 12px 10px 20px;font-weight:700;font-size:16px;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:calc(100vw - 32px)}#updBar[hidden]{display:none}#updBar button{font:inherit;border:0;border-radius:999px;padding:8px 16px;background:#f0c64a;color:#2a2200;cursor:pointer}</style>
 <script>
 (function(){
-  var V="157c23ad13"; if(V.indexOf("BUILD")>=0||location.protocol==="file:") return;
+  var V="e4238d469f"; if(V.indexOf("BUILD")>=0||location.protocol==="file:") return;
   var bar=document.getElementById("updBar"), K="sgUpdScroll";
   try{var sv=JSON.parse(sessionStorage.getItem(K)||"null");if(sv&&sv.h===location.hash){sessionStorage.removeItem(K);addEventListener("load",function(){setTimeout(function(){scrollTo(0,sv.y);},150);});}}catch(e){}
   function busy(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return true;if(document.querySelector("dialog[open]"))return true;var f=document.getElementById("lgForm");if(f&&(f.amt.value||f.place.value||f.item.value))return true;return false;}
