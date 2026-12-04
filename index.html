@@ -1504,8 +1504,7 @@ img.zoomable{cursor:zoom-in}
       <li class="move"><span class="time">11:00</span><span class="what"><b>두짓타니 체크아웃, 풀러턴에 짐 맡기기</b><small><span class="leg">🚕 택시 20~25분 · S$20~25</span></small></span></li>
       <li><span class="time">11:40</span><span class="what"><b>머라이언 공원</b><small><span class="leg">🚶 걸어서 3분 (호텔 바로 앞)</span>사자상 앞에서 가족사진 찍고 산책하기.</small></span></li>
       <li class="xcl"><span class="time">12:00</span><span class="what"><b>에스플러네이드 옥상 정원 (시간 되면)<span class="pill buy">취소</span></b><small><span class="leg">🚶 걸어서 10분</span>두리안 모양 공연장 4층 옥상, 무료 마리나베이 전망. 시간이 빠듯하면 건너뛰기.</small></span></li>
-      <li class="move"><span class="time">12:20</span><span class="what"><b>걸어서 팜비치로</b><small><span class="leg">🚶 걸어서 10분</span>강변 따라 천천히 걷기.</small></span></li>
-      <li class="meal"><span class="time">12:30</span><span class="what"><b>팜비치 시푸드 점심<span class="pill meal">식사</span></b><small>칠리크랩 먹기. 예약 완료. <a class="lnk" href="menu.html#palmbeach">메뉴·추천 주문 ›</a> <a class="lnk" href="#" data-doc="palmbeach">📎 예약 확인서 ›</a></small></span></li>
+            <li class="meal"><span class="time">12:30</span><span class="what"><b>팜비치 시푸드 점심<span class="pill meal">식사</span></b><small>칠리크랩 먹기. 예약 완료. <a class="lnk" href="menu.html#palmbeach">메뉴·추천 주문 ›</a> <a class="lnk" href="#" data-doc="palmbeach">📎 예약 확인서 ›</a></small></span></li>
       <li class="rest"><span class="time">14:00</span><span class="what"><b>풀러턴 체크인, 짐 정리<span class="pill rest">휴식</span></b><small><span class="leg">🚶 걸어서 3분</span>체크인하고 방에서 짐 정리하기. <a class="hinfo" href="#hotel" data-hotel="fullerton">🏨 호텔 정보 보기 ›</a></small></span></li>
       <li class="move"><span class="time">14:45</span><span class="what"><b>택시로 가든스 바이 더 베이</b><small><span class="leg">🚕 택시 10분 · S$10~14</span></small></span></li>
       <li><span class="time"><s>15:00</s><span class="nt">16:00</span></span><span class="what"><b>클라우드 포레스트</b><small>실내 폭포와 공룡 전시가 있는 시원한 돔. 1시간쯤 보기.</small></span></li>
@@ -2387,7 +2386,7 @@ d.querySelector(".popclose").addEventListener("click",function(){d.close();});d.
 <style>#updBar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:12px;background:#1e2340;color:#fff;border-radius:999px;padding:10px 12px 10px 20px;font-weight:700;font-size:16px;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:calc(100vw - 32px)}#updBar[hidden]{display:none}#updBar button{font:inherit;border:0;border-radius:999px;padding:8px 16px;background:#f0c64a;color:#2a2200;cursor:pointer}</style>
 <script>
 (function(){
-  var V="05a5d15f41"; if(V.indexOf("BUILD")>=0||location.protocol==="file:") return;
+  var V="462da34f3b"; if(V.indexOf("BUILD")>=0||location.protocol==="file:") return;
   var bar=document.getElementById("updBar"), K="sgUpdScroll";
   try{var sv=JSON.parse(sessionStorage.getItem(K)||"null");if(sv&&sv.h===location.hash){sessionStorage.removeItem(K);addEventListener("load",function(){setTimeout(function(){scrollTo(0,sv.y);},150);});}}catch(e){}
   function busy(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return true;if(document.querySelector("dialog[open]"))return true;var f=document.getElementById("lgForm");if(f&&(f.amt.value||f.place.value||f.item.value))return true;return false;}
