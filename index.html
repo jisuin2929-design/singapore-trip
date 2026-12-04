@@ -1545,7 +1545,7 @@ img.zoomable{cursor:zoom-in}
       <li class="xcl"><span class="time">18:05</span><span class="what"><b>오차드 ION · 다카시마야 구경<span class="pill buy">취소</span></b><small>크리스마스 조명 켜진 오차드로드 걸으며 백화점 구경하기.</small></span></li>
       <li class="meal xcl"><span class="time">19:00</span><span class="what"><b>몰 푸드코트 저녁<span class="pill buy">취소</span></b><small>ION이나 다카시마야 지하 푸드코트에서 각자 골라 먹기.</small></span></li>
       <li class="move"><span class="time"><s>19:40</s><span class="nt">19:00</span></span><span class="what"><b>Grab으로 나이트사파리</b><small><span class="leg">🚕 Grab 약 30분 · S$25~35</span>입구에 무료 크리스마스 장식 있음.</small></span></li>
-      <li><span class="time"><s>20:15</s><span class="nt">21:00</span></span><span class="what"><b>나이트사파리 도착</b><small>밤 8시 15분 입장(4명 표 있음). 트램 타고 밤 동물 구경하기, 많이 안 걸어도 됨. 밤 11시쯤 나오기.</small></span></li>
+      <li><span class="time"><s>20:15</s><span class="nt">21:00</span></span><span class="what"><b>나이트사파리 도착</b><small><strong>21:00 불쇼 → 21:30 크리처쇼</strong> 보고 트램 타기(4명 표 있음). 트램 타고 밤 동물 구경하기, 많이 안 걸어도 됨. 밤 11시쯤 나오기.</small></span></li>
       <li class="meal"><span class="time">23:30</span><span class="what"><b>라우파삿 사테 야식 (선택)<span class="pill meal">식사</span></b><small><span class="leg">🚕 Grab 약 30분 · S$25~35</span>피곤하면 빼고 바로 호텔 가기. 숯불 꼬치구이 사테를 땅콩소스에 찍어 먹기. <a class="lnk" href="menu.html#satay">메뉴·추천 주문 ›</a></small></span></li>
       <li class="rest"><span class="time">00:15</span><span class="what"><b>호텔 도착</b><small><span class="leg">🚶 라우파삿에서 걸어서 10분</span>사테 빼면 사파리에서 Grab 30분.</small></span></li>
     </ol>
@@ -2387,7 +2387,7 @@ d.querySelector(".popclose").addEventListener("click",function(){d.close();});d.
 <style>#updBar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:12px;background:#1e2340;color:#fff;border-radius:999px;padding:10px 12px 10px 20px;font-weight:700;font-size:16px;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:calc(100vw - 32px)}#updBar[hidden]{display:none}#updBar button{font:inherit;border:0;border-radius:999px;padding:8px 16px;background:#f0c64a;color:#2a2200;cursor:pointer}</style>
 <script>
 (function(){
-  var V="7cc2e14637"; if(V.indexOf("BUILD")>=0||location.protocol==="file:") return;
+  var V="05a5d15f41"; if(V.indexOf("BUILD")>=0||location.protocol==="file:") return;
   var bar=document.getElementById("updBar"), K="sgUpdScroll";
   try{var sv=JSON.parse(sessionStorage.getItem(K)||"null");if(sv&&sv.h===location.hash){sessionStorage.removeItem(K);addEventListener("load",function(){setTimeout(function(){scrollTo(0,sv.y);},150);});}}catch(e){}
   function busy(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return true;if(document.querySelector("dialog[open]"))return true;var f=document.getElementById("lgForm");if(f&&(f.amt.value||f.place.value||f.item.value))return true;return false;}
