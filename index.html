@@ -1084,7 +1084,7 @@ img.zoomable{cursor:zoom-in}
       </div>
       <p class="note">창이공항 <b>터미널 4</b>에서 <b>밤 9시 30분</b>까지 짐을 부쳐요. 기내에서 푹 주무시면 일요일 아침 인천 <b>제2터미널</b>이에요.</p>
       <p class="bagl">🧳 부치는 짐 <b>1명 1개 · 23kg</b></p>
-      <div class="seatmap">
+      <div class="seatmap ret">
         <h3>💺 우리 자리 <small>(자리를 눌러 보세요)</small></h3>
         <div class="plane ret">
           <div class="cab">프리미엄석</div>
@@ -1808,8 +1808,8 @@ m.querySelectorAll("button.st").forEach(function(b){b.addEventListener("click",f
 <script>
 (function(){
   var G={"before":["출발 전에 확인할 것",["prep"]],"flight":["비행기",["flight"]],"flight2":["비행기",["flight2"]],"plan":["일정",["plannav", "d1202", "d1203", "d1204", "d1205", "d1206"]],"hotel":["숙소",["hotel"]],"eat":["식사 메뉴",["meals", "food"]],"docs":["예약 확인서",["docs"]],"weather":["날씨",["weather"]],"prep":["준비물",["pack"]],"docsprep":["예약 확인서 · 준비물",["docs","pack"]],"money":["가계부",["ledger"]],"know":["알아둘 것",["info", "manners", "tips"]],"gift":["기념품",["souvenir"]],"intro":["싱가포르 소개",["intro"]]}, mq=matchMedia("all"), b=document.body;
-  var F2=false;
-  function setF(){var h=location.hash;var two=h==="#g-flight2"||h==="#flight2"?true:(h==="#g-flight"||h==="#flight"?false:F2);b.classList.toggle("f2",two);
+  var F2=false, F3=true;
+  function setF(){var h=location.hash;var two=h==="#g-flight2"||h==="#flight2"?true:(h==="#g-flight"||h==="#flight"?false:F2);b.classList.toggle("f2",two);b.classList.toggle("f3",!two&&F3);
     document.querySelectorAll('a[href="#g-flight"],a[href="#g-flight2"],nav a[href="#flight"],nav a[href="#flight2"]').forEach(function(x){if(x.closest("#flight,#flight2"))return;var g=x.getAttribute("href").indexOf("#g-")===0;x.setAttribute("href",(g?"#g-":"#")+(F2?"flight2":"flight"));});}
   setF(); window.addEventListener("hashchange",setF);
   if(!mq.matches&&/^#g-flight2?$/.test(location.hash)){setTimeout(function(){var e=document.getElementById(location.hash.slice(3));if(e)e.scrollIntoView();},50);}
@@ -2419,7 +2419,7 @@ d.querySelector(".popclose").addEventListener("click",function(){d.close();});d.
 <style>#updBar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:12px;background:#1e2340;color:#fff;border-radius:999px;padding:10px 12px 10px 20px;font-weight:700;font-size:16px;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:calc(100vw - 32px)}#updBar[hidden]{display:none}#updBar button{font:inherit;border:0;border-radius:999px;padding:8px 16px;background:#f0c64a;color:#2a2200;cursor:pointer}</style>
 <script>
 (function(){
-  var V="7d08fe7325"; if(V.indexOf("BUILD")>=0||location.protocol==="file:") return;
+  var V="96b92ed2ef"; if(V.indexOf("BUILD")>=0||location.protocol==="file:") return;
   var bar=document.getElementById("updBar"), K="sgUpdScroll";
   try{var sv=JSON.parse(sessionStorage.getItem(K)||"null");if(sv&&sv.h===location.hash){sessionStorage.removeItem(K);addEventListener("load",function(){setTimeout(function(){scrollTo(0,sv.y);},150);});}}catch(e){}
   function busy(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return true;if(document.querySelector("dialog[open]"))return true;if(document.querySelector(".lgedit"))return true;var f=document.getElementById("lgForm");if(f&&(f.amt.value||f.place.value||f.item.value))return true;return false;}
@@ -2501,6 +2501,6 @@ body.tabs-on[data-g="plan"]:not(.at-home) #gday:not(:empty){background:transpare
 </script>
 <style>.timeline li.xcl .what b,.timeline li.xcl .what small{text-decoration:line-through;opacity:.55}.timeline li.xcl .time{text-decoration:line-through;opacity:.55}</style>
 <style>#lgPlan .lgprow .ctl button.pskip{margin-left:0;padding:6px 10px;background:var(--surface,#fff)!important;color:var(--muted,#666)!important;border:1px solid var(--line,#ddd)!important}#lgPlan .lgprow .ctl button.pskip.sure{color:#b0413e!important;border-color:#b0413e!important}.lgprow .ctl{flex-wrap:wrap}</style>
-<style>.timeline .time s{display:block;opacity:.5;font-weight:400}.timeline .time .nt{display:block}</style><style>#ledger .lgbtns{display:flex;flex-direction:column;gap:4px}#ledger .lged{background:transparent;color:var(--muted);border:1px solid var(--line);padding:4px 9px;font-size:14px;border-radius:9px}.lgedit{padding:10px 0;border-bottom:1px dashed var(--line)}.lgedit .lggrid{margin-bottom:8px}.lgedit input[type=time]{-webkit-appearance:none;appearance:none}.lgebtns{display:flex;gap:8px}.lgebtns button{flex:1}#ledger .lgecancel{background:transparent;color:var(--muted);border:1px solid var(--line)}</style>
+<style>.timeline .time s{display:block;opacity:.5;font-weight:400}.timeline .time .nt{display:block}</style><style>#ledger .lgbtns{display:flex;flex-direction:column;gap:4px}#ledger .lged{background:transparent;color:var(--muted);border:1px solid var(--line);padding:4px 9px;font-size:14px;border-radius:9px}.lgedit{padding:10px 0;border-bottom:1px dashed var(--line)}.lgedit .lggrid{margin-bottom:8px}.lgedit input[type=time]{-webkit-appearance:none;appearance:none}.lgebtns{display:flex;gap:8px}.lgebtns button{flex:1}#ledger .lgecancel{background:transparent;color:var(--muted);border:1px solid var(--line)}</style><style>body.f3 #flight .seatmap.ret{display:none}</style>
 </body>
 </html>
