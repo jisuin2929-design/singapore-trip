@@ -2222,7 +2222,7 @@ var t=0;(function w(){if(window.L&&L.map)return draw();if(++t===20&&!document.qu
       var t=sum(rs);
       L+='<div class="lgday"><span>'+esc(d)+'</span><span>'+fS(t.s)+' · '+fW(t.w)+'</span></div>';
       rs.forEach(function(r){var title=r.place||r.item||"";var memo=[cat(r),r.place&&r.item?r.item:"",r.who].filter(Boolean).map(esc).join(" · ");
-        L+='<div class="lgitem"><span class="tm">'+esc(r.time||"")+'</span><div><div class="t">'+esc(title)+'</div><div class="m">'+memo+'</div></div>'+(r.cur==="KRW"?'<span class="lgmoney">'+fW(W(r))+'<small>'+fS(S(r))+'</small></span>':both(S(r),W(r)))+'<button type="button" class="lgdel" data-id="'+esc(r.id)+'">지우기</button></div>';});
+        L+='<div class="lgitem"><span class="tm">'+esc(r.time||"")+'</span><div><div class="t">'+esc(title)+'</div><div class="m">'+memo+'</div></div>'+(r.cur==="KRW"?'<span class="lgmoney">'+fW(W(r))+'<small>'+fS(S(r))+'</small></span>':both(S(r),W(r)))+'<span class="lgbtns"><button type="button" class="lged" data-id="'+esc(r.id)+'">고치기</button><button type="button" class="lgdel" data-id="'+esc(r.id)+'">지우기</button></span></div>';});
       D+='<tr><td>'+esc(d)+'</td><td>'+fS(t.s)+'</td><td>'+fW(t.w)+'</td></tr>';
     });
     D+='</tbody><tfoot><tr><td>합계</td><td>'+fS(all.s)+'</td><td>'+fW(all.w)+'</td></tr></tfoot></table>';
@@ -2265,7 +2265,31 @@ var t=0;(function w(){if(window.L&&L.map)return draw();if(++t===20&&!document.qu
     F.item.value="";F.amt.value="";F.who.value="";F.place.value="";F.newcat.value="";F.time.value=DAYS.indexOf(sgNow().day)>0?sgNow().time:"";if(F.cat.value==="__new"){F.cat.value=c;document.querySelector(".lgnewcat").hidden=true;F.newcat.required=false;}conv();
     if(SYNC_URL) api({action:"add",row:r}).then(pull).catch(function(){$("lgSync").textContent="⚠ 서버에 저장이 안 됐어요. 인터넷 연결 후 다시 적어 주세요.";});
   });
-  $("lgList").addEventListener("click",function(e){var b=e.target.closest(".lgdel");if(!b)return;
+  $("lgList").addEventListener("click",function(e){
+    var eb=e.target.closest(".lged");
+    if(eb){var id0=eb.dataset.id,r0=rows.filter(function(x){return x.id===id0;})[0];if(!r0)return;var it=eb.closest(".lgitem");
+      var opt=function(arr,v){return arr.map(function(o){var val=o[0],lab=o[1];return '<option value="'+esc(val)+'"'+(String(v)===String(val)?' selected':'')+'>'+esc(lab)+'</option>';}).join("");};
+      var cats=CATS.slice();if(cats.indexOf(cat(r0))<0)cats.push(cat(r0));
+      it.outerHTML='<div class="lgedit" data-id="'+esc(id0)+'"><div class="lggrid">'
+       +'<label>날짜<select name="day">'+opt(DAYS.map(function(d){return [d,d];}),r0.day)+'</select></label>'
+       +'<label>시간<input name="time" type="time" value="'+esc(r0.time||"")+'"></label>'
+       +'<label class="wide">어디서<input name="place" list="lgPlaces" maxlength="40" value="'+esc(r0.place||"")+'"></label>'
+       +'<label>항목<select name="cat">'+opt(cats.map(function(c){return [c,c];}),cat(r0))+'</select></label>'
+       +'<label>누가<select name="who">'+opt(["현호","경희","수인","혜인","각자"].map(function(w){return [w,w];}),r0.who)+'</select></label>'
+       +'<label>금액<input name="amt" inputmode="decimal" maxlength="12" value="'+esc(r0.amt)+'"></label>'
+       +'<label>돈 단위<select name="cur">'+opt([["SGD","S$"],["KRW","원"]],r0.cur)+'</select></label>'
+       +'<label class="wide">메모<input name="item" maxlength="60" value="'+esc(r0.item||"")+'"></label>'
+       +'</div><div class="lgebtns"><button type="button" class="lgesave">저장</button><button type="button" class="lgecancel">취소</button></div></div>';
+      return;}
+    if(e.target.closest(".lgecancel")){render();return;}
+    var sb=e.target.closest(".lgesave");
+    if(sb){var ed=sb.closest(".lgedit"),id1=ed.dataset.id,q=function(n){return ed.querySelector('[name="'+n+'"]').value;};
+      var amt1=String(q("amt")).replace(/[^0-9.]/g,"");if(!amt1){ed.querySelector('[name="amt"]').focus();return;}
+      var nr=null;rows=rows.map(function(x){if(x.id!==id1)return x;nr=Object.assign({},x,{day:q("day"),time:q("time"),place:q("place").trim(),cat:q("cat"),who:q("who"),amt:amt1,cur:q("cur"),item:q("item").trim(),ts:new Date().toISOString()});return nr;});
+      saveLocal();render();
+      if(SYNC_URL&&nr) api({action:"del",id:id1}).then(function(){return api({action:"add",row:nr});}).then(pull).catch(function(){$("lgSync").textContent="⚠ 서버에 저장이 안 됐어요. 인터넷 연결 후 다시 고쳐 주세요.";});
+      return;}
+    var b=e.target.closest(".lgdel");if(!b)return;
     if(!b.classList.contains("sure")){b.classList.add("sure");b.textContent="정말?";setTimeout(function(){if(b.isConnected){b.classList.remove("sure");b.textContent="지우기";}},3000);return;}
     var id=b.dataset.id;rows=rows.filter(function(r){return r.id!==id;});saveLocal();render();
     if(SYNC_URL) api({action:"del",id:id}).then(pull).catch(function(){});
@@ -2389,10 +2413,10 @@ d.querySelector(".popclose").addEventListener("click",function(){d.close();});d.
 <style>#updBar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:12px;background:#1e2340;color:#fff;border-radius:999px;padding:10px 12px 10px 20px;font-weight:700;font-size:16px;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:calc(100vw - 32px)}#updBar[hidden]{display:none}#updBar button{font:inherit;border:0;border-radius:999px;padding:8px 16px;background:#f0c64a;color:#2a2200;cursor:pointer}</style>
 <script>
 (function(){
-  var V="67374cdd14"; if(V.indexOf("BUILD")>=0||location.protocol==="file:") return;
+  var V="2d4ac86411"; if(V.indexOf("BUILD")>=0||location.protocol==="file:") return;
   var bar=document.getElementById("updBar"), K="sgUpdScroll";
   try{var sv=JSON.parse(sessionStorage.getItem(K)||"null");if(sv&&sv.h===location.hash){sessionStorage.removeItem(K);addEventListener("load",function(){setTimeout(function(){scrollTo(0,sv.y);},150);});}}catch(e){}
-  function busy(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return true;if(document.querySelector("dialog[open]"))return true;var f=document.getElementById("lgForm");if(f&&(f.amt.value||f.place.value||f.item.value))return true;return false;}
+  function busy(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return true;if(document.querySelector("dialog[open]"))return true;if(document.querySelector(".lgedit"))return true;var f=document.getElementById("lgForm");if(f&&(f.amt.value||f.place.value||f.item.value))return true;return false;}
   function reload(){try{sessionStorage.setItem(K,JSON.stringify({h:location.hash,y:scrollY}));}catch(e){}location.reload();}
   bar.querySelector("button").addEventListener("click",reload);
   var found=false;
@@ -2470,6 +2494,6 @@ body.tabs-on[data-g="plan"]:not(.at-home) #gday:not(:empty){background:transpare
 </script>
 <style>.timeline li.xcl .what b,.timeline li.xcl .what small{text-decoration:line-through;opacity:.55}.timeline li.xcl .time{text-decoration:line-through;opacity:.55}</style>
 <style>#lgPlan .lgprow .ctl button.pskip{margin-left:0;padding:6px 10px;background:var(--surface,#fff)!important;color:var(--muted,#666)!important;border:1px solid var(--line,#ddd)!important}#lgPlan .lgprow .ctl button.pskip.sure{color:#b0413e!important;border-color:#b0413e!important}.lgprow .ctl{flex-wrap:wrap}</style>
-<style>.timeline .time s{display:block;opacity:.5;font-weight:400}.timeline .time .nt{display:block}</style>
+<style>.timeline .time s{display:block;opacity:.5;font-weight:400}.timeline .time .nt{display:block}</style><style>#ledger .lgbtns{display:flex;flex-direction:column;gap:4px}#ledger .lged{background:transparent;color:var(--muted);border:1px solid var(--line);padding:4px 9px;font-size:14px;border-radius:9px}.lgedit{padding:10px 0;border-bottom:1px dashed var(--line)}.lgedit .lggrid{margin-bottom:8px}.lgedit input[type=time]{-webkit-appearance:none;appearance:none}.lgebtns{display:flex;gap:8px}.lgebtns button{flex:1}#ledger .lgecancel{background:transparent;color:var(--muted);border:1px solid var(--line)}</style>
 </body>
 </html>
