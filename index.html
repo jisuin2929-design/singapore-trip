@@ -1762,7 +1762,7 @@ img.zoomable{cursor:zoom-in}
           <form class="card lgcard lgform" id="lgForm">
             <h3>새로 적기 (일정에 없는 것)</h3>
             <div class="lggrid">
-              <label>날짜<select name="day"><option>미리 결제</option><option>12/2</option><option selected>12/3</option><option>12/4</option><option>12/5</option><option>12/6</option></select></label>
+              <label>날짜<select name="day"><option>미리 결제</option><option>기념품</option><option>12/2</option><option selected>12/3</option><option>12/4</option><option>12/5</option><option>12/6</option></select></label>
               <label>시간 (싱가포르)<input name="time" type="time"></label>
               <label class="wide">어디서<input name="place" list="lgPlaces" placeholder="예: 팜비치 시푸드, Grab" maxlength="40" required></label>
               <label>항목<select name="cat"><option>식비</option><option>교통비</option><option>관광·입장료</option><option>기념품비</option><option>쇼핑</option><option>숙소</option><option>항공</option><option>기타</option><option value="__new">+ 새 항목 직접 쓰기</option></select></label>
@@ -2172,7 +2172,7 @@ var t=0;(function w(){if(window.L&&L.map)return draw();if(++t===20&&!document.qu
   if(!$("ledger")) return;
   var OLD={"식사":"식비","교통":"교통비","관광":"관광·입장료"};
   var CATS=["식비","교통비","관광·입장료","기념품비","쇼핑","숙소","항공","기타"];
-  var DAYS=["미리 결제","12/2","12/3","12/4","12/5","12/6"];
+  var DAYS=["미리 결제","기념품","12/2","12/3","12/4","12/5","12/6"];
   function sha(t){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0");}).join("");});}
   function load(){try{rows=JSON.parse(localStorage.getItem(KEY)||"[]").map(function(r){return fixRow(r);});}catch(e){rows=[];}}
   function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(rows));}catch(e){}}
@@ -2184,6 +2184,7 @@ var t=0;(function w(){if(window.L&&L.map)return draw();if(++t===20&&!document.qu
       .catch(function(){$("lgSync").textContent="⚠ 인터넷 연결을 확인해 주세요. 이 기기에 저장된 내용만 보여요.";render();});
   }
   function fixRow(r){
+    if(String(r.cat||"").trim()==="기념품비")r.day="기념품";
     var d=String(r.day==null?"":r.day).trim(),m;
     if(DAYS.indexOf(d)<0){
       if(/^\d{4}-\d{2}-\d{2}T/.test(d)||/GMT|UTC/.test(d)){var x=new Date(d);if(!isNaN(x)){var p=x.toLocaleDateString("en-US",{timeZone:"Asia/Seoul",month:"numeric",day:"numeric"}).split("/");d=p[0]+"/"+p[1];}}
@@ -2208,11 +2209,12 @@ var t=0;(function w(){if(window.L&&L.map)return draw();if(++t===20&&!document.qu
   function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
   function sum(rs){return rs.reduce(function(a,r){a.s+=S(r);a.w+=W(r);return a;},{s:0,w:0});}
   function render(){
-    var all=sum(rows), pre=sum(rows.filter(function(r){return r.day==="미리 결제";})), trip=sum(rows.filter(function(r){return r.day!=="미리 결제";}));
+    var all=sum(rows), pre=sum(rows.filter(function(r){return r.day==="미리 결제";})), gift=sum(rows.filter(function(r){return r.day==="기념품";})), trip=sum(rows.filter(function(r){return r.day!=="미리 결제"&&r.day!=="기념품";}));
     var who={};rows.forEach(function(r){who[r.who]=(who[r.who]||0)+W(r);});
     var h='<div class="box main"><div class="k">전체</div><div class="v">'+fW(all.w)+'</div><div class="s">'+fS(all.s)+'</div></div>'
       +'<div class="box"><div class="k">미리 결제</div><div class="v">'+fW(pre.w)+'</div><div class="s">'+fS(pre.s)+'</div></div>'
-      +'<div class="box"><div class="k">여행 중</div><div class="v">'+fW(trip.w)+'</div><div class="s">'+fS(trip.s)+'</div></div>';
+      +'<div class="box"><div class="k">여행 중</div><div class="v">'+fW(trip.w)+'</div><div class="s">'+fS(trip.s)+'</div></div>'
+      +'<div class="box"><div class="k">기념품</div><div class="v">'+fW(gift.w)+'</div><div class="s">'+fS(gift.s)+'</div></div>';
     var wl=Object.keys(who).map(function(k){return esc(k)+" "+fW(who[k]);}).join(" · ");
     if(wl) h+='<div class="box"><div class="k">누가 냈나요</div><div class="s">'+wl+'</div></div>';
     $("lgSum").innerHTML=h;
@@ -2256,6 +2258,8 @@ var t=0;(function w(){if(window.L&&L.map)return draw();if(++t===20&&!document.qu
   try{var sp=sessionStorage.getItem("sgdocpw");if(sp)tryPw(sp).then(function(ok){if(ok)open(sp);});}catch(e){}
   var F=$("lgForm");
   F.amt.addEventListener("input",conv);F.cur.addEventListener("change",conv);
+  F.day.addEventListener("change",function(){if(F.day.value==="기념품")F.cat.value="기념품비";});
+  F.cat.addEventListener("change",function(){if(F.cat.value==="기념품비")F.day.value="기념품";});
   F.cat.addEventListener("change",function(){var on=F.cat.value==="__new";document.querySelector(".lgnewcat").hidden=!on;F.newcat.required=on;if(on)F.newcat.focus();});
   F.addEventListener("submit",function(e){e.preventDefault();
     var amt=String(F.amt.value).replace(/[^0-9.]/g,"");if(!amt){F.amt.focus();return;}
@@ -2285,7 +2289,7 @@ var t=0;(function w(){if(window.L&&L.map)return draw();if(++t===20&&!document.qu
     var sb=e.target.closest(".lgesave");
     if(sb){var ed=sb.closest(".lgedit"),id1=ed.dataset.id,q=function(n){return ed.querySelector('[name="'+n+'"]').value;};
       var amt1=String(q("amt")).replace(/[^0-9.]/g,"");if(!amt1){ed.querySelector('[name="amt"]').focus();return;}
-      var nr=null;rows=rows.map(function(x){if(x.id!==id1)return x;nr=Object.assign({},x,{day:q("day"),time:q("time"),place:q("place").trim(),cat:q("cat"),who:q("who"),amt:amt1,cur:q("cur"),item:q("item").trim(),ts:new Date().toISOString()});return nr;});
+      var nr=null;rows=rows.map(function(x){if(x.id!==id1)return x;nr=Object.assign({},x,{day:q("cat")==="기념품비"?"기념품":q("day"),time:q("time"),place:q("place").trim(),cat:q("cat"),who:q("who"),amt:amt1,cur:q("cur"),item:q("item").trim(),ts:new Date().toISOString()});return nr;});
       saveLocal();render();
       if(SYNC_URL&&nr) api({action:"del",id:id1}).then(function(){return api({action:"add",row:nr});}).then(pull).catch(function(){$("lgSync").textContent="⚠ 서버에 저장이 안 됐어요. 인터넷 연결 후 다시 고쳐 주세요.";});
       return;}
@@ -2297,7 +2301,7 @@ var t=0;(function w(){if(window.L&&L.map)return draw();if(++t===20&&!document.qu
   document.querySelectorAll(".lgtabs button").forEach(function(b){b.addEventListener("click",function(){document.querySelectorAll(".lgtabs button").forEach(function(x){x.classList.toggle("on",x===b);});document.querySelector(".lgcols").classList.toggle("showB",b.dataset.t==="b");});});
   var PLAN=[{"k":"p00","doc":"dusit-receipt","day":"미리 결제","time":"","place":"두짓타니 라구나","cat":"숙소","amt":0,"cur":"KRW","item":"12/2~3 1박"},{"k":"p01","doc":"fullerton-receipt","day":"미리 결제","time":"","place":"더 풀러턴 호텔","cat":"숙소","amt":0,"cur":"KRW","item":"12/3~5 2박"},{"k":"p02","doc":"safari-receipt","day":"미리 결제","time":"","place":"나이트사파리","cat":"관광·입장료","amt":0,"cur":"KRW","item":"클룩 4명"},{"k":"p03","day":"미리 결제","time":"","place":"가든스 바이 더 베이","cat":"관광·입장료","amt":0,"cur":"KRW","item":"돔 2곳 + 크리스마스 원더랜드 4명"},{"k":"p04","day":"미리 결제","time":"","place":"인천공항 주차","cat":"교통비","amt":0,"cur":"KRW","item":"주차대행 12/2~12/6 (찾을 때 결제)"},{"k":"p05","day":"12/3","time":"00:56","place":"Grab","cat":"교통비","amt":25.52,"cur":"SGD","item":"공항→두짓타니","who":"수인"},{"k":"p06","day":"12/3","time":"11:32","place":"Grab","cat":"교통비","amt":29.72,"cur":"SGD","item":"두짓타니→풀러턴","who":"수인"},{"k":"p07","day":"12/3","time":"12:30","place":"팜비치 시푸드","cat":"식비","amt":180,"cur":"SGD","item":"칠리크랩 점심"},{"k":"p40","day":"12/3","time":"16:01","place":"Grab","cat":"교통비","amt":14.28,"cur":"SGD","item":"풀러턴→가든스","who":"수인"},{"k":"p45","day":"12/3","time":"17:22","place":"Grab","cat":"교통비","amt":9.03,"cur":"SGD","item":"가든스→레벨33","who":"수인"},{"k":"p41","day":"12/3","time":"17:30","place":"레벨33","cat":"식비","amt":300,"cur":"SGD","item":"저녁·수제맥주"},{"k":"p09","day":"12/3","time":"19:20","place":"리버크루즈","cat":"관광·입장료","amt":0,"cur":"KRW","item":"Water B 4명, 트립닷컴"},{"k":"p42","day":"12/3","time":"22:15","place":"라보","cat":"식비","amt":140,"cur":"SGD","item":"디저트·음료"},{"k":"p43","day":"12/3","time":"23:15","place":"택시","cat":"교통비","amt":10,"cur":"SGD","item":"라보→풀러턴"},{"k":"p12","day":"12/4","time":"12:30","place":"MRT","cat":"교통비","amt":5.6,"cur":"SGD","item":"풀러턴→하버프런트 4명","who":"각자"},{"k":"p13","day":"12/4","time":"13:00","place":"케이블카","cat":"관광·입장료","amt":0,"cur":"KRW","item":"4명"},{"k":"p17","day":"12/4","time":"16:00","place":"버스","cat":"교통비","amt":0,"cur":"SGD","item":"센토사→풀러턴 4명","who":"각자"},{"k":"p46","day":"12/4","time":"20:00","place":"MRT","cat":"교통비","amt":8,"cur":"SGD","item":"래플스 플레이스→카티브 4명","who":"각자"},{"k":"p47","day":"12/4","time":"20:39","place":"Grab","cat":"교통비","amt":13.23,"cur":"SGD","item":"카티브역→나이트사파리","who":"수인"},{"k":"p20","day":"12/4","time":"23:00","place":"Grab","cat":"교통비","amt":35,"cur":"SGD","item":"나이트사파리→풀러턴"},{"k":"p24","day":"12/5","time":"12:21","place":"Grab","cat":"교통비","amt":8.51,"cur":"SGD","item":"풀러턴→차이나타운","who":"수인"},{"k":"p50","day":"12/5","time":"11:40","place":"송파 바쿠테 차이나타운점","cat":"식비","amt":60,"cur":"SGD","item":"바쿠테 점심"},{"k":"p51","day":"12/5","time":"14:31","place":"Grab","cat":"교통비","amt":8.51,"cur":"SGD","item":"차이나타운→풀러턴","who":"수인"},{"k":"p30","day":"12/5","time":"16:30","place":"택시","cat":"교통비","amt":35,"cur":"SGD","item":"6인승, 풀러턴→쥬얼"},{"k":"p31","day":"12/5","time":"17:30","place":"쥬얼 짐 보관소","cat":"기타","amt":44,"cur":"SGD","item":"캐리어 보관"},{"k":"p32","day":"12/5","time":"18:45","place":"팀호완","cat":"식비","amt":25,"cur":"SGD","item":"딤섬 저녁"}], pday=null;
   function renderPlan(){
-    var ds=DAYS.slice(0,5);if(!pday){var n=sgNow().day;pday=ds.indexOf(n)>0?n:"미리 결제";}
+    var ds=["미리 결제","12/2","12/3","12/4","12/5"];if(!pday){var n=sgNow().day;pday=ds.indexOf(n)>0?n:"미리 결제";}
     $("lgPDays").innerHTML=ds.map(function(d){var all=PLAN.filter(function(p){return p.day===d;}),dn=all.filter(done).length;if(!all.length)return "";return '<button type="button" data-d="'+d+'" class="'+(d===pday?"on":"")+'">'+d+' <small>'+dn+'/'+all.length+'</small></button>';}).join("");
     var todo=PLAN.filter(function(p){return p.day===pday&&!done(p);});$("lgPlan").innerHTML=todo.length?"":'<p class="lgempty">이 날 일정에 있던 건 다 적었어요 ✓</p>';if(!todo.length)return;$("lgPlan").innerHTML=todo.map(function(p){var d=false;
       return '<div class="lgprow'+(d?" done":"")+'" data-k="'+p.k+'">'+(d?'<span class="tm">'+esc(p.time)+'</span>':'<input type="time" class="tm ptm" aria-label="결제 시간" value="'+esc(p.time)+'">')+'<div><div class="t">'+esc(p.place)+'</div><div class="m">'+esc(p.cat)+' · '+esc(p.item)+(p.doc?' · <a class="lnk" href="#" data-doc="'+p.doc+'">🧾 영수증</a>':'')+'</div></div>'
@@ -2413,7 +2417,7 @@ d.querySelector(".popclose").addEventListener("click",function(){d.close();});d.
 <style>#updBar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:12px;background:#1e2340;color:#fff;border-radius:999px;padding:10px 12px 10px 20px;font-weight:700;font-size:16px;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:calc(100vw - 32px)}#updBar[hidden]{display:none}#updBar button{font:inherit;border:0;border-radius:999px;padding:8px 16px;background:#f0c64a;color:#2a2200;cursor:pointer}</style>
 <script>
 (function(){
-  var V="5e7f562fd1"; if(V.indexOf("BUILD")>=0||location.protocol==="file:") return;
+  var V="087cd12392"; if(V.indexOf("BUILD")>=0||location.protocol==="file:") return;
   var bar=document.getElementById("updBar"), K="sgUpdScroll";
   try{var sv=JSON.parse(sessionStorage.getItem(K)||"null");if(sv&&sv.h===location.hash){sessionStorage.removeItem(K);addEventListener("load",function(){setTimeout(function(){scrollTo(0,sv.y);},150);});}}catch(e){}
   function busy(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return true;if(document.querySelector("dialog[open]"))return true;if(document.querySelector(".lgedit"))return true;var f=document.getElementById("lgForm");if(f&&(f.amt.value||f.place.value||f.item.value))return true;return false;}
