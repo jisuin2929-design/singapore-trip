@@ -2199,6 +2199,7 @@ var t=0;(function w(){if(window.L&&L.map)return draw();if(++t===20&&!document.qu
       else if((m=t.match(/^(\d{1,2}):(\d{2})/)))t=("0"+m[1]).slice(-2)+":"+m[2];
       r.time=t;
     }
+    if(r.day==="미리 결제")r.time="";
     return r;
   }
   function cat(r){return OLD[r.cat]||r.cat||"기타";}
@@ -2305,7 +2306,7 @@ var t=0;(function w(){if(window.L&&L.map)return draw();if(++t===20&&!document.qu
     var ds=["미리 결제","12/2","12/3","12/4","12/5"];if(!pday){var n=sgNow().day;pday=ds.indexOf(n)>0?n:"미리 결제";}
     $("lgPDays").innerHTML=ds.map(function(d){var all=PLAN.filter(function(p){return p.day===d;}),dn=all.filter(done).length;if(!all.length)return "";return '<button type="button" data-d="'+d+'" class="'+(d===pday?"on":"")+'">'+d+' <small>'+dn+'/'+all.length+'</small></button>';}).join("");
     var todo=PLAN.filter(function(p){return p.day===pday&&!done(p);});$("lgPlan").innerHTML=todo.length?"":'<p class="lgempty">이 날 일정에 있던 건 다 적었어요 ✓</p>';if(!todo.length)return;$("lgPlan").innerHTML=todo.map(function(p){var d=false;
-      return '<div class="lgprow'+(d?" done":"")+'" data-k="'+p.k+'">'+(d?'<span class="tm">'+esc(p.time)+'</span>':'<input type="time" class="tm ptm" aria-label="결제 시간" value="'+esc(p.time)+'">')+'<div><div class="t">'+esc(p.place)+'</div><div class="m">'+esc(p.cat)+' · '+esc(p.item)+(p.doc?' · <a class="lnk" href="#" data-doc="'+p.doc+'">🧾 영수증</a>':'')+'</div></div>'
+      return '<div class="lgprow'+(d?" done":"")+'" data-k="'+p.k+'">'+(d||p.day==="미리 결제"?'<span class="tm">'+esc(p.time)+'</span>':'<input type="time" class="tm ptm" aria-label="결제 시간" value="'+esc(p.time)+'">')+'<div><div class="t">'+esc(p.place)+'</div><div class="m">'+esc(p.cat)+' · '+esc(p.item)+(p.doc?' · <a class="lnk" href="#" data-doc="'+p.doc+'">🧾 영수증</a>':'')+'</div></div>'
        +(d?'<div class="ctl"><span class="ok">✓ 적었어요</span></div>':'<div class="ctl"><input inputmode="decimal" value="'+(p.amt||"")+'" placeholder="금액"><span class="cu">'+(p.cur==="SGD"?"S$":"원")+'</span><select class="pwho" aria-label="누가 냈나요"><option value="">누가?</option>'+["현호","경희","수인","혜인","각자"].map(function(w){return '<option'+(p.who===w?' selected':'')+'>'+w+'</option>';}).join("")+'</select><button type="button">저장</button><button type="button" class="pskip" title="안 쓴 건 지우기">✕</button></div>')+'</div>';}).join("");
   }
   var SKIP={};try{SKIP=JSON.parse(localStorage.getItem("sgPlanSkip")||"{}");}catch(e){}
@@ -2418,7 +2419,7 @@ d.querySelector(".popclose").addEventListener("click",function(){d.close();});d.
 <style>#updBar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:12px;background:#1e2340;color:#fff;border-radius:999px;padding:10px 12px 10px 20px;font-weight:700;font-size:16px;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:calc(100vw - 32px)}#updBar[hidden]{display:none}#updBar button{font:inherit;border:0;border-radius:999px;padding:8px 16px;background:#f0c64a;color:#2a2200;cursor:pointer}</style>
 <script>
 (function(){
-  var V="14bcd09219"; if(V.indexOf("BUILD")>=0||location.protocol==="file:") return;
+  var V="7d08fe7325"; if(V.indexOf("BUILD")>=0||location.protocol==="file:") return;
   var bar=document.getElementById("updBar"), K="sgUpdScroll";
   try{var sv=JSON.parse(sessionStorage.getItem(K)||"null");if(sv&&sv.h===location.hash){sessionStorage.removeItem(K);addEventListener("load",function(){setTimeout(function(){scrollTo(0,sv.y);},150);});}}catch(e){}
   function busy(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return true;if(document.querySelector("dialog[open]"))return true;if(document.querySelector(".lgedit"))return true;var f=document.getElementById("lgForm");if(f&&(f.amt.value||f.place.value||f.item.value))return true;return false;}
