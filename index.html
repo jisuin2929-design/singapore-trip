@@ -1768,6 +1768,7 @@ img.zoomable{cursor:zoom-in}
         <div class="lgcol lgcolB">
           <div class="card lgcard"><h3>항목별 합계</h3><div id="lgCats"></div></div>
           <div class="card lgcard"><h3>날짜별 · 항목별</h3><div id="lgGrid" class="lgtablewrap"></div></div>
+          <div class="card lgcard"><h3>항목별 · 날짜별</h3><div id="lgGrid2" class="lgtablewrap"></div></div>
         </div>
       </div>
       <datalist id="lgPlaces"><option value="Grab"><option value="택시"><option value="두짓타니 라구나"><option value="더 풀러턴 호텔"><option value="팜비치 시푸드"><option value="라보"><option value="레벨33"><option value="리버크루즈"><option value="가든스 바이 더 베이"><option value="케이블카"><option value="스카이라인 루지"><option value="트라피자"><option value="탄중 비치클럽"><option value="나이트사파리"><option value="몰 푸드코트"><option value="울루울루 푸드코트"><option value="라우파삿"><option value="송파 바쿠테"><option value="점보 시푸드"><option value="팀호완"><option value="쥬얼 짐 보관소"><option value="창이공항"><option value="편의점"></datalist>
@@ -2235,6 +2236,10 @@ var t=0;(function w(){if(window.L&&L.map)return draw();if(++t===20&&!document.qu
       used.forEach(function(c){var t=sum(dr.filter(function(r){return cat(r)===c;}));if(!t.w)return;G+='<tr><td>'+esc(c)+'</td><td>'+fS(t.s)+'</td><td>'+fW(t.w)+'</td></tr>';});
       G+='</tbody><tfoot><tr><td>합계</td><td>'+fS(dt.s)+'</td><td>'+fW(dt.w)+'</td></tr></tfoot></table></div>';});
     $("lgGrid").innerHTML=G;
+    var G2="";used.forEach(function(c){var cr=rows.filter(function(r){return cat(r)===c;}),ct=sum(cr);G2+='<div class="lgdblk"><h4>'+esc(c)+'</h4><table class="lgt"><tbody>';
+      DAYS.forEach(function(d){var t=sum(cr.filter(function(r){return r.day===d;}));if(!t.w)return;G2+='<tr><td>'+esc(d)+'</td><td>'+fS(t.s)+'</td><td>'+fW(t.w)+'</td></tr>';});
+      G2+='</tbody><tfoot><tr><td>합계</td><td>'+fS(ct.s)+'</td><td>'+fW(ct.w)+'</td></tr></tfoot></table></div>';});
+    $("lgGrid2").innerHTML=G2||'<p class="lgempty">아직 없어요.</p>';
     // custom categories into select
     renderPlan();
     var sel=$("lgForm").cat;rows.forEach(function(r){var c=cat(r);if(CATS.indexOf(c)<0&&![].some.call(sel.options,function(o){return o.value===c;})){var o=document.createElement("option");o.textContent=c;sel.insertBefore(o,sel.querySelector('option[value="__new"]'));}});
@@ -2408,7 +2413,7 @@ d.querySelector(".popclose").addEventListener("click",function(){d.close();});d.
 <style>#updBar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:12px;background:#1e2340;color:#fff;border-radius:999px;padding:10px 12px 10px 20px;font-weight:700;font-size:16px;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:calc(100vw - 32px)}#updBar[hidden]{display:none}#updBar button{font:inherit;border:0;border-radius:999px;padding:8px 16px;background:#f0c64a;color:#2a2200;cursor:pointer}</style>
 <script>
 (function(){
-  var V="830926b14e"; if(V.indexOf("BUILD")>=0||location.protocol==="file:") return;
+  var V="fd17a165bb"; if(V.indexOf("BUILD")>=0||location.protocol==="file:") return;
   var bar=document.getElementById("updBar"), K="sgUpdScroll";
   try{var sv=JSON.parse(sessionStorage.getItem(K)||"null");if(sv&&sv.h===location.hash){sessionStorage.removeItem(K);addEventListener("load",function(){setTimeout(function(){scrollTo(0,sv.y);},150);});}}catch(e){}
   function busy(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return true;if(document.querySelector("dialog[open]"))return true;if(document.querySelector(".lgedit"))return true;var f=document.getElementById("lgForm");if(f&&(f.amt.value||f.place.value||f.item.value))return true;return false;}
