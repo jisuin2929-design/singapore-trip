@@ -2413,7 +2413,7 @@ d.querySelector(".popclose").addEventListener("click",function(){d.close();});d.
 <style>#updBar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:12px;background:#1e2340;color:#fff;border-radius:999px;padding:10px 12px 10px 20px;font-weight:700;font-size:16px;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:calc(100vw - 32px)}#updBar[hidden]{display:none}#updBar button{font:inherit;border:0;border-radius:999px;padding:8px 16px;background:#f0c64a;color:#2a2200;cursor:pointer}</style>
 <script>
 (function(){
-  var V="fd17a165bb"; if(V.indexOf("BUILD")>=0||location.protocol==="file:") return;
+  var V="f5046e08fe"; if(V.indexOf("BUILD")>=0||location.protocol==="file:") return;
   var bar=document.getElementById("updBar"), K="sgUpdScroll";
   try{var sv=JSON.parse(sessionStorage.getItem(K)||"null");if(sv&&sv.h===location.hash){sessionStorage.removeItem(K);addEventListener("load",function(){setTimeout(function(){scrollTo(0,sv.y);},150);});}}catch(e){}
   function busy(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return true;if(document.querySelector("dialog[open]"))return true;if(document.querySelector(".lgedit"))return true;var f=document.getElementById("lgForm");if(f&&(f.amt.value||f.place.value||f.item.value))return true;return false;}
@@ -2481,7 +2481,7 @@ body.tabs-on[data-g="plan"]:not(.at-home) #gday:not(:empty){background:transpare
 <style>.dfold{display:block;width:100%;margin:10px 0 0;padding:12px;font:inherit;font-weight:800;font-size:16px;border-radius:14px;border:1px solid var(--line,#ddd);background:var(--surface,#fff);color:var(--ink,#222);cursor:pointer}.dfwrap[hidden]{display:none}</style>
 <script>
 (function(){try{
-  [["d1202","12/2 출발일"],["d1203","12/3 마리나베이"]].forEach(function(x){
+  [["d1202","12/2 출발일"],["d1203","12/3 마리나베이"],["d1204","12/4 센토사·나이트사파리"],["d1205","12/5 차이나타운·귀국"],["d1206","12/6 도착일"]].forEach(function(x){
   var sec=document.getElementById(x[0]);if(!sec)return;var head=sec.querySelector(".dayhead");if(!head)return;
   var w=document.createElement("div");w.className="dfwrap";w.hidden=true;
   [].slice.call(sec.children).forEach(function(c){if(c!==head)w.appendChild(c);});
