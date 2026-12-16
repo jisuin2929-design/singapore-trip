@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>싱가포르 가족여행 사진첩</title>
+<meta property="og:title" content="싱가포르 가족여행 사진첩">
+<meta property="og:image" content="img/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="gallery/leaflet/leaflet.css">
+<style>
+:root{--bg:#f3f7f5;--surface:#fff;--ink:#15302a;--muted:#4f6660;--line:#d5e2dd;--green:#0f6b57;--green-soft:#dff0ea;--orchid:#b02f6e;--orchid-soft:#f8e4ee;--sun:#9a5a00;--sun-soft:#fdf0d8;
+  --display:"Gowun Batang","Noto Serif KR",serif;--body:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+@media (prefers-color-scheme: dark){:root{--bg:#0f1a17;--surface:#16241f;--ink:#e8f1ee;--muted:#a9bdb6;--line:#2a3c36;--green:#5fd1b0;--green-soft:#1c3a31;--orchid:#f08cbb;--orchid-soft:#3a1f2c;--sun:#f2bd6b;--sun-soft:#3a2d17;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--body);-webkit-text-size-adjust:100%;word-break:keep-all}
+.wrap{max-width:1100px;margin:0 auto;padding:16px 14px 120px}
+a.back{display:inline-block;color:var(--green);font-weight:700;text-decoration:none;margin-bottom:8px}
+h1{font-family:var(--display);font-size:30px;line-height:1.25;margin:0 0 4px}
+.lead{color:var(--muted);margin:0 0 12px;font-size:15px}
+.draft{background:var(--sun-soft);color:var(--sun);border-radius:12px;padding:10px 14px;font-size:14px;font-weight:500;margin-bottom:12px}
+.tabs{position:sticky;top:0;z-index:20;background:var(--bg);display:flex;gap:6px;padding:8px 0;overflow-x:auto}
+.tabs button{flex:0 0 auto;font:700 15px var(--body);color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer}
+.tabs button.on{background:var(--green);color:#fff;border-color:var(--green)}
+.tabs button.pick.on{background:var(--orchid);border-color:var(--orchid)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+.chips a{font-size:13px;font-weight:700;color:var(--green);background:var(--green-soft);border-radius:999px;padding:3px 10px;text-decoration:none}
+section.sec{margin:18px 0 8px}
+.sec h2{font-family:var(--display);font-size:22px;margin:0;display:flex;align-items:baseline;gap:8px;scroll-margin-top:60px}
+.sec h2 small{font:700 13px var(--body);color:var(--muted)}
+.sec h3{font-size:15px;color:var(--muted);margin:12px 0 6px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:3px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}}
+.tile{position:relative;aspect-ratio:1;background:var(--line);overflow:hidden;cursor:pointer;border-radius:4px}
+.tile img{width:100%;height:100%;object-fit:cover;display:block}
+.tile .badge{position:absolute;right:4px;bottom:4px;background:rgba(0,0,0,.6);color:#fff;font:700 11px var(--body);border-radius:999px;padding:1px 7px}
+.tile .vid{position:absolute;left:4px;bottom:4px;background:rgba(0,0,0,.6);color:#fff;font:700 11px var(--body);border-radius:999px;padding:1px 7px}
+.tile .alt{position:absolute;right:4px;top:4px;background:rgba(255,255,255,.9);color:#15302a;font:800 11px var(--body);border-radius:999px;padding:2px 7px;border:0;cursor:pointer}
+.tile.out img{opacity:.25;filter:grayscale(1)}
+.tile.out::after{content:"✕";position:absolute;inset:0;display:grid;place-items:center;font-size:34px;color:var(--orchid);font-weight:800}
+.tile.auto{outline:2px dashed var(--sun);outline-offset:-2px}
+.places{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.pc{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;text-align:left;padding:0;font:inherit;color:inherit}
+.pc img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.pc div{padding:8px 10px;font-weight:700;font-size:15px;line-height:1.3}
+.pc small{display:block;color:var(--muted);font-weight:500;font-size:12px}
+#map{height:70vh;border-radius:14px;border:1px solid var(--line)}
+.pin{position:relative;width:54px;height:54px;border-radius:10px;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35);background:#ccc center/cover}
+.pin b{position:absolute;right:-8px;top:-8px;background:var(--orchid);color:#fff;font:800 11px var(--body);border-radius:999px;padding:1px 6px;border:2px solid #fff}
+.pin i{position:absolute;left:50%;bottom:-11px;transform:translateX(-50%);border:6px solid transparent;border-top-color:#fff}
+.pickhelp{background:var(--orchid-soft);border-radius:12px;padding:10px 14px;font-size:14px;margin-bottom:8px}
+.pickhelp b{color:var(--orchid)}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--surface);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:none;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:14px;font-weight:700}
+.bar.on{display:flex}
+.bar button{font:800 14px var(--body);border:0;border-radius:999px;padding:8px 14px;cursor:pointer;background:var(--orchid);color:#fff}
+.bar button.ghost{background:var(--line);color:var(--ink)}
+details.autosec{margin-top:24px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+details.autosec summary{font-weight:800;cursor:pointer}
+/* lightbox */
+#lb{position:fixed;inset:0;z-index:50;background:#000;display:none;flex-direction:column;color:#fff;touch-action:pan-y}
+#lb.on{display:flex}
+#lb .top{display:flex;justify-content:space-between;align-items:center;padding:10px 14px calc(10px);font-size:14px}
+#lb .top button,#lb .nav{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:999px;font:700 15px var(--body);padding:6px 14px;cursor:pointer}
+#lb .stage{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;position:relative}
+#lb .stage img{max-width:100%;max-height:100%;object-fit:contain}
+#lb .nav{position:absolute;top:50%;transform:translateY(-50%);font-size:22px;padding:8px 14px}
+#lb .prev{left:8px}#lb .next{right:8px}
+#lb .cap{padding:8px 14px calc(12px + env(safe-area-inset-bottom));font-size:13px;color:#ccc;text-align:center}
+/* group sheet */
+#gs{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center}
+#gs.on{display:flex}
+#gs .sheet{background:var(--surface);width:100%;max-width:820px;max-height:85vh;overflow:auto;border-radius:18px 18px 0 0;padding:14px 14px calc(18px + env(safe-area-inset-bottom))}
+#gs h4{margin:0 0 4px;font-size:17px}
+#gs p{margin:0 0 10px;color:var(--muted);font-size:13px}
+#gs .grid .tile.sel{outline:4px solid var(--orchid);outline-offset:-4px}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:999px;font-size:14px;font-weight:700;display:none;z-index:70}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="./">← 여행 홈으로</a>
+<h1>싱가포르 가족여행 사진첩</h1>
+<p class="lead" id="lead">2026년 12월 2일 ~ 6일 · 현호 · 경희 · 수인 · 혜인</p>
+<div class="draft">1차 초안이에요. 비슷한 사진은 가장 선명한 1장만 남기고, 흔들린 사진과 캡처는 자동으로 뺐어요. 지금은 작은 사진으로 보여요. 고르기가 끝나면 큰 사진과 다운로드를 넣을게요.</div>
+<nav class="tabs" id="tabs">
+  <button data-v="day" class="on">일정별</button>
+  <button data-v="place">장소별</button>
+  <button data-v="map">지도</button>
+  <button data-v="pick" class="pick">✂︎ 사진 고르기</button>
+</nav>
+<main id="view"></main>
+</div>
+<div class="bar" id="bar">
+  <span id="barTxt"></span>
+  <button class="ghost" id="undo">되돌리기</button>
+  <button id="send">고른 결과 보내기</button>
+</div>
+<div id="lb"><div class="top"><span id="lbN"></span><button id="lbX">닫기 ✕</button></div>
+  <div class="stage"><img id="lbImg" alt=""><button class="nav prev" id="lbP">‹</button><button class="nav next" id="lbNx">›</button></div>
+  <div class="cap" id="lbCap"></div></div>
+<div id="gs"><div class="sheet"><h4>비슷한 사진 묶음</h4><p>남길 사진을 눌러 주세요. 고른 1장이 사진첩에 들어가요.</p><div class="grid" id="gsGrid"></div></div></div>
+<div id="toast"></div>
+<script src="gallery/leaflet/leaflet.js"></script>
+<script>
+const DAYS={'1202':'12/2 (수) 출발','1203':'12/3 (목) 시내·가든스','1204':'12/4 (금) 센토사·나이트사파리','1205':'12/5 (토) 차이나타운·쥬얼','1206':'12/6 (일) 도착'};
+const KEY='sgGallery.v1';
+let D,P,IT,st=JSON.parse(localStorage.getItem(KEY)||'{"rm":[],"add":[]}'),hist=[],view='day',list=[],cur=0;
+const $=s=>document.querySelector(s);
+const rm=()=>new Set(st.rm),ad=()=>new Set(st.add);
+function save(){localStorage.setItem(KEY,JSON.stringify(st));}
+function shown(i){const it=IT[i];if(st.rm.includes(i))return false;return it.a===0||st.add.includes(i);}
+function T(i){return 'gallery/t/'+i+'.jpg';}
+function hm(it){return it.t.slice(5,10);}
+function fmtDur(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
+function grpSize(i){const g=IT[i].g;if(g===undefined)return 1;return G[g].length;}
+let G={};
+fetch('gallery/data.json').then(r=>r.json()).then(d=>{D=d;P=d.places;IT=d.items;
+  IT.forEach((it,i)=>{if(it.g!==undefined)(G[it.g]=G[it.g]||[]).push(i)});
+  render();updBar();});
+function tile(i,mode){
+  const it=IT[i],out=mode==='pick'&&!shown(i);
+  let h=`<div class="tile${out?' out':''}" data-i="${i}"><img loading="lazy" src="${T(i)}" alt="">`;
+  if(it.v!==undefined)h+=`<span class="vid">▶ ${fmtDur(it.v)}</span>`;
+  const n=grpSize(i);
+  if(mode==='pick'&&n>1)h+=`<button class="alt" data-g="${it.g}">비슷한 ${n}장</button>`;
+  return h+'</div>';
+}
+function shownList(){const a=[];IT.forEach((_,i)=>{if(shown(i))a.push(i)});return a;}
+function render(){
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===view));
+  $('#bar').classList.toggle('on',view==='pick');
+  const v=$('#view');
+  const S=shownList();
+  $('#lead').textContent=`2026년 12월 2일 ~ 6일 · 사진 ${S.filter(i=>IT[i].v===undefined).length.toLocaleString()}장 · 동영상 ${S.filter(i=>IT[i].v!==undefined).length}개`;
+  if(view==='day'||view==='pick'){
+    const by={};S.forEach(i=>{const d=IT[i].t.slice(0,4);(by[d]=by[d]||[]).push(i)});
+    let src=by;
+    if(view==='pick'){src={};IT.forEach((it,i)=>{if(it.a===0||st.add.includes(i)||(it.a===1&&st.rm.length&&false)){const d=it.t.slice(0,4);(src[d]=src[d]||[]).push(i)}});}
+    let h='';
+    if(view==='pick')h+=`<div class="pickhelp"><b>사진을 누르면 빠지고</b>, 한 번 더 누르면 다시 들어가요. <b>"비슷한 N장"</b>을 누르면 묶음에서 다른 컷으로 바꿀 수 있어요. 고른 내용은 이 기기에 저장되고, 다 고르면 아래 <b>고른 결과 보내기</b>를 눌러 채팅에 붙여 주세요.</div>`;
+    h+='<div class="chips">'+Object.keys(src).sort().map(d=>`<a href="#d${d}">${DAYS[d]||d}</a>`).join('')+'</div>';
+    for(const d of Object.keys(src).sort()){
+      const ids=src[d];h+=`<section class="sec"><h2 id="d${d}">${DAYS[d]||d}<small>${by[d]?by[d].length:0}장</small></h2>`;
+      let lastP=-1,open=false;
+      for(const i of ids){const p=IT[i].p;if(p!==lastP){if(open)h+='</div>';h+=`<h3>${hm(IT[i])} · ${P[p][1]}</h3><div class="grid">`;open=true;lastP=p;}h+=tile(i,view);}
+      if(open)h+='</div>';h+='</section>';
+    }
+    if(view==='pick'){
+      const auto=IT.map((it,i)=>i).filter(i=>IT[i].a===2||IT[i].a===3);
+      h+=`<details class="autosec"><summary>자동으로 뺀 사진 ${auto.length}장 (흔들림·캡처) — 살릴 사진 누르기</summary><div class="grid" style="margin-top:10px">${auto.map(i=>tile(i,'pick')).join('')}</div></details>`;
+    }
+    v.innerHTML=h;
+    list=view==='day'?S:[];
+  }else if(view==='place'){
+    const by={};S.forEach(i=>{(by[IT[i].p]=by[IT[i].p]||[]).push(i)});
+    const order=Object.keys(by).map(Number).sort((a,b)=>by[a][0]-by[b][0]);
+    let h='<div class="places">'+order.map(p=>`<button class="pc" data-p="${p}"><img loading="lazy" src="${T(cover(by[p]))}" alt=""><div>${P[p][1]}<small>${by[p].length}장 · ${DAYS[IT[by[p][0]].t.slice(0,4)].split(' ')[0]}</small></div></button>`).join('')+'</div>';
+    for(const p of order){h+=`<section class="sec"><h2 id="p${p}">${P[p][1]}<small>${by[p].length}장</small></h2><div class="grid">${by[p].map(i=>tile(i,'place')).join('')}</div></section>`;}
+    v.innerHTML=h;list=order.flatMap(p=>by[p]);
+  }else if(view==='map'){
+    v.innerHTML='<p class="lead">사진 모음을 누르면 그 장소 사진이 열려요. 인천공항·비행기 사진은 장소별 보기에 있어요.</p><div id="map"></div><div id="mapList"></div>';
+    drawMap(S);
+  }
+}
+function cover(ids){let b=ids[0],bs=-1;for(const i of ids){if(IT[i].v===undefined&&IT[i].r<1.1&&IT[i].r>0.6){return i;}}return b;}
+let MAP;
+function drawMap(S){
+  const by={};S.forEach(i=>{if(IT[i].l)(by[IT[i].p]=by[IT[i].p]||[]).push(i)});
+  if(MAP){MAP.remove();}
+  MAP=L.map('map').setView([1.33,103.85],11);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(MAP);
+  const pts=[];
+  for(const p in by){const ids=by[p];const ls=ids.map(i=>IT[i].l).filter(l=>l[0]<5);if(!ls.length)continue;
+    const md=k=>{const a=ls.map(l=>l[k]).sort((x,y)=>x-y);return a[a.length>>1]};const ll=[md(0),md(1)];pts.push(ll);
+    const all=S.filter(i=>IT[i].p==p);
+    const ic=L.divIcon({className:'',html:`<div class="pin" style="background-image:url(${T(cover(all))})"><b>${all.length}</b><i></i></div>`,iconSize:[54,54],iconAnchor:[27,66]});
+    L.marker(ll,{icon:ic,title:P[p][1]}).addTo(MAP).on('click',()=>{const ml=$('#mapList');ml.innerHTML=`<section class="sec"><h2>${P[p][1]}<small>${all.length}장</small></h2><div class="grid">${all.map(i=>tile(i,'map')).join('')}</div></section>`;list=all;ml.scrollIntoView({behavior:'smooth'});});
+  }
+  if(pts.length)MAP.fitBounds(pts,{padding:[40,40]});
+}
+// clicks
+$('#tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.v;render();scrollTo(0,0);};
+$('#view').onclick=e=>{
+  const pc=e.target.closest('.pc');if(pc){document.getElementById('p'+pc.dataset.p).scrollIntoView({behavior:'smooth'});return;}
+  const alt=e.target.closest('.alt');if(alt){openGroup(+alt.dataset.g);return;}
+  const t=e.target.closest('.tile');if(!t)return;const i=+t.dataset.i;
+  if(view==='pick'){toggle(i);t.classList.toggle('out',!shown(i));updBar();return;}
+  if(view==='map')list=[...t.parentNode.querySelectorAll('.tile')].map(x=>+x.dataset.i);
+  openLB(list.indexOf(i));
+};
+function toggle(i){hist.push(JSON.stringify(st));
+  if(shown(i)){if(st.add.includes(i))st.add=st.add.filter(x=>x!==i);else st.rm.push(i);}
+  else{if(st.rm.includes(i))st.rm=st.rm.filter(x=>x!==i);else st.add.push(i);}
+  save();}
+function updBar(){const S=shownList();$('#barTxt').textContent=`남은 ${S.length.toLocaleString()}개 · 뺀 ${st.rm.length} · 살린 ${st.add.length}`;}
+$('#undo').onclick=()=>{if(!hist.length){toast('되돌릴 게 없어요');return;}st=JSON.parse(hist.pop());save();render();updBar();};
+$('#send').onclick=async()=>{
+  const code='사진첩 고른 결과\nR:'+st.rm.map(x=>x.toString(36)).join('.')+'\nA:'+st.add.map(x=>x.toString(36)).join('.');
+  try{if(navigator.share){await navigator.share({text:code});return;}}catch(e){}
+  try{await navigator.clipboard.writeText(code);toast('복사했어요. 채팅에 붙여 넣어 주세요');}catch(e){prompt('아래 내용을 복사해 주세요',code);}
+};
+function openGroup(g){
+  const ids=G[g];$('#gsGrid').innerHTML=ids.map(i=>`<div class="tile${shown(i)?' sel':''}" data-i="${i}"><img loading="lazy" src="${T(i)}" alt=""></div>`).join('');
+  $('#gs').classList.add('on');
+}
+$('#gs').onclick=e=>{if(e.target.id==='gs'){$('#gs').classList.remove('on');return;}
+  const t=e.target.closest('.tile');if(!t)return;const i=+t.dataset.i,g=IT[i].g;hist.push(JSON.stringify(st));
+  for(const j of G[g]){if(j===i){st.rm=st.rm.filter(x=>x!==j);if(IT[j].a!==0&&!st.add.includes(j))st.add.push(j);}
+    else{st.add=st.add.filter(x=>x!==j);if(IT[j].a===0&&!st.rm.includes(j))st.rm.push(j);}}
+  save();$('#gs').classList.remove('on');render();updBar();};
+// lightbox
+function openLB(k){if(k<0)return;cur=k;$('#lb').classList.add('on');showLB();}
+function showLB(){const i=list[cur],it=IT[i];$('#lbImg').src=T(i);$('#lbN').textContent=`${cur+1} / ${list.length}`;
+  $('#lbCap').textContent=`${DAYS[it.t.slice(0,4)].split(' ').slice(0,2).join(' ')} ${hm(it)} · ${P[it.p][1]}`+(it.v!==undefined?' · 동영상은 고르기가 끝나면 넣을게요':'');}
+$('#lbX').onclick=()=>$('#lb').classList.remove('on');
+$('#lbP').onclick=()=>{if(cur>0){cur--;showLB();}};
+$('#lbNx').onclick=()=>{if(cur<list.length-1){cur++;showLB();}};
+document.addEventListener('keydown',e=>{if(!$('#lb').classList.contains('on'))return;if(e.key==='ArrowLeft')$('#lbP').click();if(e.key==='ArrowRight')$('#lbNx').click();if(e.key==='Escape')$('#lbX').click();});
+let sx=null;$('#lb').addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+$('#lb').addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(dx>50)$('#lbP').click();else if(dx<-50)$('#lbNx').click();sx=null;});
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2200);}
+
+</script>
+</body>
+</html>
