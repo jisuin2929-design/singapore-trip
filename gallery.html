@@ -31,6 +31,9 @@ section.sec{margin:18px 0 8px}
 .sec h2{font-family:var(--display);font-size:22px;margin:0;display:flex;align-items:baseline;gap:8px;scroll-margin-top:60px}
 .sec h2 small{font:700 13px var(--body);color:var(--muted)}
 .sec h3{font-size:15px;color:var(--muted);margin:12px 0 6px;font-weight:700}
+.sec h3.ev{display:flex;align-items:baseline;gap:8px;color:var(--ink);font-size:16px;margin:18px 0 6px;padding-left:10px;border-left:4px solid var(--green)}
+.sec h3.ev .tm{font-variant-numeric:tabular-nums;color:var(--green);font-weight:800;min-width:44px}
+.sec h3.ev small{color:var(--muted);font-weight:500;font-size:12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:3px}
 @media(min-width:700px){.grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}}
 .tile{position:relative;aspect-ratio:1;background:var(--line);overflow:hidden;cursor:pointer;border-radius:4px}
@@ -115,8 +118,8 @@ function T(i){return 'gallery/t/'+i+'.jpg';}
 function hm(it){return it.t.slice(5,10);}
 function fmtDur(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
 function grpSize(i){const g=IT[i].g;if(g===undefined)return 1;return G[g].length;}
-let G={};
-fetch('gallery/data.json').then(r=>r.json()).then(d=>{D=d;P=d.places;IT=d.items;
+let G={},EV,DY;
+fetch('gallery/data.json').then(r=>r.json()).then(d=>{D=d;P=d.places;IT=d.items;EV=d.events;DY=d.days;
   IT.forEach((it,i)=>{if(it.g!==undefined)(G[it.g]=G[it.g]||[]).push(i)});
   render();updBar();});
 function tile(i,mode){
@@ -135,16 +138,15 @@ function render(){
   const S=shownList();
   $('#lead').textContent=`2026년 12월 2일 ~ 6일 · 사진 ${S.filter(i=>IT[i].v===undefined).length.toLocaleString()}장 · 동영상 ${S.filter(i=>IT[i].v!==undefined).length}개`;
   if(view==='day'||view==='pick'){
-    const by={};S.forEach(i=>{const d=IT[i].t.slice(0,4);(by[d]=by[d]||[]).push(i)});
-    let src=by;
-    if(view==='pick'){src={};IT.forEach((it,i)=>{if(it.a===0||st.add.includes(i)||(it.a===1&&st.rm.length&&false)){const d=it.t.slice(0,4);(src[d]=src[d]||[]).push(i)}});}
+    const inPick=i=>IT[i].a===0||st.add.includes(i);
+    const src={};IT.forEach((it,i)=>{if(view==='pick'?inPick(i):shown(i)){const d=EV[it.e][0];(src[d]=src[d]||[]).push(i)}});
     let h='';
     if(view==='pick')h+=`<div class="pickhelp"><b>사진을 누르면 빠지고</b>, 한 번 더 누르면 다시 들어가요. <b>"비슷한 N장"</b>을 누르면 묶음에서 다른 컷으로 바꿀 수 있어요. 고른 내용은 이 기기에 저장되고, 다 고르면 아래 <b>고른 결과 보내기</b>를 눌러 채팅에 붙여 주세요.</div>`;
-    h+='<div class="chips">'+Object.keys(src).sort().map(d=>`<a href="#d${d}">${DAYS[d]||d}</a>`).join('')+'</div>';
-    for(const d of Object.keys(src).sort()){
-      const ids=src[d];h+=`<section class="sec"><h2 id="d${d}">${DAYS[d]||d}<small>${by[d]?by[d].length:0}장</small></h2>`;
-      let lastP=-1,open=false;
-      for(const i of ids){const p=IT[i].p;if(p!==lastP){if(open)h+='</div>';h+=`<h3>${hm(IT[i])} · ${P[p][1]}</h3><div class="grid">`;open=true;lastP=p;}h+=tile(i,view);}
+    h+='<div class="chips">'+DY.filter(x=>src[x[0]]).map(x=>`<a href="#d${x[0]}">${x[1]} ${x[2].split(' ')[0]}</a>`).join('')+'</div>';
+    for(const [d,dn,dl] of DY){const ids=src[d];if(!ids)continue;
+      h+=`<section class="sec"><h2 id="d${d}">${dn} · ${dl}<small>${ids.filter(shown).length}장</small></h2>`;
+      let lastE=-1,open=false;
+      for(const i of ids){const e=IT[i].e;if(e!==lastE){if(open)h+='</div>';const cnt=ids.filter(j=>IT[j].e===e&&shown(j)).length;h+=`<h3 class="ev"><span class="tm">${EV[e][1]}</span>${EV[e][2]}<small>${cnt}</small></h3><div class="grid">`;open=true;lastE=e;}h+=tile(i,view);}
       if(open)h+='</div>';h+='</section>';
     }
     if(view==='pick'){
@@ -152,11 +154,11 @@ function render(){
       h+=`<details class="autosec"><summary>자동으로 뺀 사진 ${auto.length}장 (흔들림·캡처) — 살릴 사진 누르기</summary><div class="grid" style="margin-top:10px">${auto.map(i=>tile(i,'pick')).join('')}</div></details>`;
     }
     v.innerHTML=h;
-    list=view==='day'?S:[];
+    list=view==='day'?DY.flatMap(x=>src[x[0]]||[]):[];
   }else if(view==='place'){
     const by={};S.forEach(i=>{(by[IT[i].p]=by[IT[i].p]||[]).push(i)});
     const order=Object.keys(by).map(Number).sort((a,b)=>by[a][0]-by[b][0]);
-    let h='<div class="places">'+order.map(p=>`<button class="pc" data-p="${p}"><img loading="lazy" src="${T(cover(by[p]))}" alt=""><div>${P[p][1]}<small>${by[p].length}장 · ${DAYS[IT[by[p][0]].t.slice(0,4)].split(' ')[0]}</small></div></button>`).join('')+'</div>';
+    let h='<div class="places">'+order.map(p=>`<button class="pc" data-p="${p}"><img loading="lazy" src="${T(cover(by[p]))}" alt=""><div>${P[p][1]}<small>${by[p].length}장 · ${IT[by[p][0]].t.slice(0,2)*1}/${IT[by[p][0]].t.slice(2,4)*1}</small></div></button>`).join('')+'</div>';
     for(const p of order){h+=`<section class="sec"><h2 id="p${p}">${P[p][1]}<small>${by[p].length}장</small></h2><div class="grid">${by[p].map(i=>tile(i,'place')).join('')}</div></section>`;}
     v.innerHTML=h;list=order.flatMap(p=>by[p]);
   }else if(view==='map'){
@@ -213,7 +215,7 @@ $('#gs').onclick=e=>{if(e.target.id==='gs'){$('#gs').classList.remove('on');retu
 // lightbox
 function openLB(k){if(k<0)return;cur=k;$('#lb').classList.add('on');showLB();}
 function showLB(){const i=list[cur],it=IT[i];$('#lbImg').src=T(i);$('#lbN').textContent=`${cur+1} / ${list.length}`;
-  $('#lbCap').textContent=`${DAYS[it.t.slice(0,4)].split(' ').slice(0,2).join(' ')} ${hm(it)} · ${P[it.p][1]}`+(it.v!==undefined?' · 동영상은 고르기가 끝나면 넣을게요':'');}
+  $('#lbCap').textContent=`${it.t.slice(0,2)*1}/${it.t.slice(2,4)*1} ${hm(it)} · ${EV[it.e][2]}`+(it.v!==undefined?' · 동영상은 고르기가 끝나면 넣을게요':'');}
 $('#lbX').onclick=()=>$('#lb').classList.remove('on');
 $('#lbP').onclick=()=>{if(cur>0){cur--;showLB();}};
 $('#lbNx').onclick=()=>{if(cur<list.length-1){cur++;showLB();}};
