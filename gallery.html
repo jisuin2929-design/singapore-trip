@@ -122,7 +122,7 @@ function save(){localStorage.setItem(KEY,JSON.stringify(st));}
 function shown(i){const it=IT[i];if(st.rm.includes(i))return false;return it.a===0||st.add.includes(i);}
 function T(i){return 'gallery/t/'+i+'.jpg';}
 function hm(it){return it.t.slice(5,10);}
-function fmtDur(s){const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h+':'+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0');}
+function fmtDur(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
 function M(i){return IT[i].v===undefined?'gallery/m/'+i+'.jpg':T(i);}
 let showAll=false;
 function grpSize(i){const g=IT[i].g;if(g===undefined)return 1;return G[g].length;}
