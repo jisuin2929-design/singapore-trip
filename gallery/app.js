@@ -16,7 +16,7 @@ function loadLocal(){
 }
 function saveLocal(){try{localStorage.setItem(LKEY,JSON.stringify(S))}catch(e){}}
 let cloudT=null,cloudState='';
-function touch(){S.ts=Date.now();saveLocal();setSv('저장 중…');clearTimeout(cloudT);cloudT=setTimeout(pushCloud,1500);}
+function touch(){S.ts=Date.now();S.album=ALBUM;saveLocal();setSv('저장 중…');clearTimeout(cloudT);cloudT=setTimeout(pushCloud,1500);}
 function snap(){hist.push(JSON.stringify(S));if(hist.length>80)hist.shift();}
 function undo(){if(!hist.length){toast('되돌릴 게 없어요');return;}S=JSON.parse(hist.pop());touch();render(true);if($('#lb').classList.contains('on'))showLB();toast('되돌렸어요');}
 function hidden(i){const a=IT[i].a!==0;return a?!S.add.includes(i):S.rm.includes(i);}
@@ -36,7 +36,7 @@ async function pullCloud(){
   try{const r=await fetch(u+'?t='+Date.now());const j=await r.json();const c=j.data;
     if(c&&c.ts){
       if(S.mig&&!S.synced){c.rm=[...new Set([...(c.rm||[]),...S.rm])];c.add=[...new Set([...(c.add||[]),...S.add])];S=Object.assign(S,c,{ts:Date.now(),synced:1});delete S.mig;saveLocal();render(true);pushCloud();return;}
-      if(c.ts>S.ts){S=Object.assign({v:2,rm:[],add:[],cap:{},days:null},c);saveLocal();render(true);}
+      if(c.ts>S.ts){S=Object.assign({v:2,rm:[],add:[],cap:{},days:null},c);if(await migrate())S.ts=Date.now();saveLocal();render(true);}
       else if(S.ts>c.ts)pushCloud();
       setSv('저장됨');
     }else if(S.ts){pushCloud();}else setSv('저장됨');
@@ -50,6 +50,22 @@ async function pushCloud(){
   catch(e){setSv('저장 실패 · 다시 시도할게요');clearTimeout(cloudT);cloudT=setTimeout(pushCloud,8000);}
 }
 
+const ALBUM='0b2D';
+async function migrate(){
+  if(S.album===ALBUM)return false;
+  const used=S.rm.length||S.add.length||Object.keys(S.cap||{}).length||S.days;
+  if(!used){S.album=ALBUM;return false;}
+  const r=await (await fetch('gallery/remap.json')).json(),mp=r.map,oa=r.oa;
+  const oh=i=>oa[i]!==0?!S.add.includes(i):S.rm.includes(i);
+  const rm=[],add=[];
+  for(const k in mp){const n=mp[k],h=oh(+k);if(IT[n].a===0){if(h)rm.push(n)}else if(!h)add.push(n);}
+  const cap={};for(const k in S.cap||{})if(mp[k]!==undefined)cap[mp[k]]=S.cap[k];
+  if(S.days){const seen=new Set();S.days.forEach(d=>d.secs.forEach(s=>{s.ids=s.ids.map(i=>mp[i]).filter(i=>i!==undefined&&!seen.has(i)&&seen.add(i))}));
+    IT.forEach((it,i)=>{if(seen.has(i))return;const d=S.days.find(x=>x.d===EV[it.e][0])||S.days[S.days.length-1];
+      const s=d.secs.find(x=>x.id==='e'+it.e)||d.secs[d.secs.length-1];
+      const at=s.ids.findIndex(j=>IT[j].t>it.t);if(at<0)s.ids.push(i);else s.ids.splice(at,0,i);});}
+  S.rm=rm;S.add=add;S.cap=cap;S.album=ALBUM;return true;
+}
 /* ---------- helpers ---------- */
 const T=i=>'gallery/t/'+i+'.jpg';
 const M=i=>IT[i].v===undefined?'gallery/m/'+i+'.jpg':T(i);
@@ -246,5 +262,6 @@ const hv=location.hash.slice(1);if(['book','day','place','map','pick','edit'].in
 fetch('gallery/data.json').then(r=>r.json()).then(async d=>{P=d.places;IT=d.items;EV=d.events;DY=d.days;
   IT.forEach((it,i)=>{if(it.g!==undefined)(G[it.g]=G[it.g]||[]).push(i)});
   if(!S.ts&&!url()){try{const r=await fetch('gallery/diary.json?t='+Date.now());if(r.ok){const j=await r.json();if(j&&j.ts)S=Object.assign(S,j);}}catch(e){}}
+  if(await migrate().catch(()=>false)){S.ts=Date.now();saveLocal();}
   render();setSv('저장됨');pullCloud();});
 })();
