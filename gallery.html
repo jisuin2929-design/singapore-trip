@@ -78,8 +78,7 @@ details.autosec summary{font-weight:800;cursor:pointer}
 #gs h4{margin:0 0 4px;font-size:17px}
 #gs p{margin:0 0 10px;color:var(--muted);font-size:13px}
 #gs .grid .tile.sel{outline:4px solid var(--orchid);outline-offset:-4px}
-#lb.isout #lbImg{opacity:.35;filter:grayscale(1)}
-#lb.isout .stage::after{content:"빠진 사진";position:absolute;top:12px;left:50%;transform:translateX(-50%);background:var(--orchid);color:#fff;font:800 14px var(--body);border-radius:999px;padding:4px 12px}
+#lb.isoutX .stage::after{content:"빠진 사진";position:absolute;top:12px;left:50%;transform:translateX(-50%);background:var(--orchid);color:#fff;font:800 14px var(--body);border-radius:999px;padding:4px 12px}
 #lbDel{background:var(--orchid)!important}
 .tile .qx{position:absolute;left:4px;top:4px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font:800 13px var(--body);cursor:pointer;z-index:2}
 .tile.out .qx{background:var(--orchid)}
@@ -135,6 +134,18 @@ details.autosec summary{font-weight:800;cursor:pointer}
 #cfg input{width:100%;font:16px var(--body);padding:8px 10px;border-radius:10px;border:1px solid var(--line);margin:4px 0 10px;background:var(--bg);color:var(--ink)}
 #cfg button{font:800 14px var(--body);border:0;border-radius:999px;padding:8px 14px;cursor:pointer;background:var(--green);color:#fff;margin-right:6px}
 #cfg button.ghost{background:var(--line);color:var(--ink)}
+#strip{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;touch-action:pan-x}
+#strip::-webkit-scrollbar,#fs::-webkit-scrollbar{display:none}
+#strip .sl{flex:0 0 100%;height:100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center;position:relative}
+#strip .sl img{width:100%;height:100%;object-fit:contain}
+#strip .sl.isout img{opacity:.35;filter:grayscale(1)}
+#strip .sl.isout::after{content:"가린 사진";position:absolute;top:12px;left:50%;transform:translateX(-50%);background:var(--orchid);color:#fff;font:800 14px var(--body);border-radius:999px;padding:4px 12px}
+#fs{display:flex;gap:2px;overflow-x:auto;padding:4px 50%;scrollbar-width:none;flex:0 0 auto;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+#fs img{flex:0 0 auto;width:30px;height:44px;object-fit:cover;opacity:.75;cursor:pointer;border-radius:2px;transition:width .15s}
+#fs img.cur{width:60px;opacity:1;margin:0 4px}
+#fs img.isout{filter:grayscale(1);opacity:.35}
+#lb .cap{padding-bottom:4px}
+@media(hover:none){#lb .nav{display:none}}
 </style>
 </head>
 <body>
@@ -157,11 +168,12 @@ details.autosec summary{font-weight:800;cursor:pointer}
   <span id="barTxt"></span>
   <button class="ghost" id="undo">↶ 되돌리기</button>
 </div>
-<div id="lb"><div class="top"><span id="lbN"></span><span><button id="lbDel">가리기 (Delete)</button> <button id="lbX">닫기 ✕</button></span></div>
-  <div class="stage"><img id="lbImg" alt=""><button class="nav prev" id="lbP">‹</button><button class="nav next" id="lbNx">›</button></div>
+<div id="lb"><div class="top"><span id="lbN"></span><span><button id="lbUndo">↶</button> <button id="lbDel">가리기 (Delete)</button> <button id="lbX">닫기 ✕</button></span></div>
+  <div class="stage"><div id="strip"></div><button class="nav prev" id="lbP">‹</button><button class="nav next" id="lbNx">›</button></div>
   <div class="say" id="lbSay"></div>
   <textarea id="lbTxt" placeholder="이 사진에 한마디 (없으면 비워 두세요)"></textarea>
-  <div class="cap" id="lbCap"></div></div>
+  <div class="cap" id="lbCap"></div>
+  <div id="fs"></div></div>
 <div id="gs"><div class="sheet"><h4>비슷한 사진 묶음</h4><p>남길 사진을 눌러 주세요. 고른 1장만 보이고 나머지는 가려져요.</p><div class="grid" id="gsGrid"></div></div></div>
 <div id="cfg"><div class="box"><b>저장 설정</b>
 <p>편집한 내용은 이 기기에 바로 저장돼요. 아래 저장소를 연결하면 다른 기기와 홈페이지에도 반영돼요.</p>
